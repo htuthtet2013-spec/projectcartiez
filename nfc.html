@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=5.0" />
+  <title>Project Cartiez</title>
+  <meta name="description" content="Lasted For So Long, Can't Die Now.">
+  <link rel="icon" type="image/png" href="9c2a929d0220d4029745e0a7aa361efc~tplv-tiktokx-cropcenter_1080_1080.png">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0d0d0d;
+      color: #f2f2f2;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    /* --- Announcement --- */
+    .announcement {
+      background: #111;
+      color: #fff;
+      text-align: center;
+      padding: 10px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-bottom: 1px solid #222;
+    }
+
+    /* --- Header --- */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 20px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.9);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all .3s ease;
+    }
+
+    header.scrolled { padding: 12px 6%; background: rgba(0,0,0,0.98); }
+
+    header nav a {
+      margin: 0 25px;
+      color: #ccc;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 13px;
+      letter-spacing: 1px;
+      position: relative;
+    }
+
+    header nav a::after {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0%;
+      height: 1px;
+      background: #fff;
+      transition: width .3s ease;
+    }
+    header nav a:hover { color: #fff; }
+    header nav a:hover::after { width: 100%; }
+
+    .mobile-menu-btn {
+      display: none;
+      color: #fff;
+      background: none;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    /* --- Hero --- */
+    .hero {
+      position: relative;
+      height: 100vh;
+      background: 
+        linear-gradient(180deg, rgba(0,0,0,.2), rgba(0,0,0,.95)),
+        url('https://wallpapercave.com/wp/wp2153682.jpg') center/cover no-repeat;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+      opacity: 0.15;
+    }
+    .hero-content {
+      position: absolute;
+      bottom: 15%;
+      left: 7%;
+      max-width: 700px;
+      color: #fff;
+    }
+    .hero h1 {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(64px, 9vw, 140px);
+      letter-spacing: -2px;
+      text-transform: uppercase;
+      line-height: .9;
+    }
+    .hero p {
+      margin-top: 20px;
+      font-size: 18px;
+      letter-spacing: 1.5px;
+      color: #aaa;
+    }
+    .hero-btn {
+      display: inline-block;
+      margin-top: 40px;
+      padding: 14px 38px;
+      border: 1px solid #fff;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 13px;
+      transition: all .3s ease;
+    }
+    .hero-btn:hover {
+      background: #fff;
+      color: #000;
+      transform: translateY(-2px);
+    }
+
+    /* --- Divider --- */
+    .divider-container {
+      border-top: 1px solid #222;
+      border-bottom: 1px solid #222;
+      background: #0f0f0f;
+      overflow: hidden;
+    }
+    .divider-track {
+      display: flex;
+      white-space: nowrap;
+      animation: marquee 16s linear infinite;
+      padding: 22px 0;
+      font-size: 26px;
+      font-weight: 900;
+      text-transform: uppercase;
+      opacity: 0.25;
+      letter-spacing: 6px;
+    }
+    .divider-item { margin: 0 30px; }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* --- Products --- */
+    .products {
+      padding: 100px 6%;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 40px;
+    }
+    .product {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #111;
+      border: 1px solid #1a1a1a;
+      transition: all .4s ease;
+    }
+    .product:hover {
+      transform: translateY(-6px);
+      border-color: #333;
+      box-shadow: 0 0 25px rgba(255,255,255,0.05);
+    }
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: all .6s ease;
+    }
+    .product:hover img { transform: scale(1.08); opacity: .9; }
+    .badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: #fff;
+      color: #000;
+      font-size: 11px;
+      padding: 6px 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      border-radius: 4px;
+    }
+
+    /* --- About --- */
+    .about {
+      padding: 120px 6%;
+      text-align: center;
+      border-top: 1px solid #222;
+    }
+    .about h2 {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(48px, 8vw, 90px);
+      text-transform: uppercase;
+      letter-spacing: -1px;
+      color: #fff;
+      margin-bottom: 30px;
+    }
+    .about p {
+      font-size: 20px;
+      color: #ccc;
+      font-weight: 500;
+      line-height: 1.7;
+    }
+
+    /* --- Footer --- */
+    footer {
+      border-top: 1px solid #222;
+      background: #0b0b0b;
+      padding: 60px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: #666;
+    }
+    footer nav a {
+      margin-right: 24px;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all .3s ease;
+    }
+    footer nav a:hover { color: #fff; }
+
+    /* --- Responsive --- */
+    @media(max-width:768px) {
+      header nav { display: none; }
+      .mobile-menu-btn { display: block; }
+      .products { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+      .hero h1 { font-size: 72px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="announcement">New Drop — Coming Soon</div>
+
+  <header>
+    <div class="logo"><img src="9c2a929d0220d4029745e0a7aa361efc~tplv-tiktokx-cropcenter_1080_1080.png" height="28"></div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#all">Shop</a>
+      <a href="#about">About</a>
+      <a href="contact">Contact</a>
+    </nav>
+    <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>PR<span style="color:#E81118;">O</span>JECT<br>CARTIEZ</h1>
+      <p>Lasted For So Long, Can't Die Now.</p>
+      <a href="#all" class="hero-btn">Shop Drop</a>
+    </div>
+  </section>
+
+  <div class="divider-container">
+    <div class="divider-track">
+      <div class="divider-item">PROJECT CARTIEZ</div>
+      <div class="divider-item">PROJECT CARTIEZ</div>
+      <div class="divider-item">PROJECT CARTIEZ</div>
+      <div class="divider-item">PROJECT CARTIEZ</div>
+    </div>
+  </div>
+
+  <section id="all" class="products">
+    <div class="product">
+      <div class="badge">NEW</div>
+      <div class="product-media">
+        <img src="Untitled design (24).png" alt="Product">
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <h2>Cartiez</h2>
+    <p>Built from nothing. Designed for those who move in silence. Streetwear isn’t fashion—it’s survival.</p>
+  </section>
+
+  <footer>
+    <nav>
+      <a href="terms">Terms</a>
+      <a href="privacy">Privacy</a>
+      <a href="contact">Contact</a>
+    </nav>
+    <p>© 2026 Project Cartiez. All rights reserved.</p>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      const header = document.querySelector('header');
+      if (window.scrollY > 50) header.classList.add('scrolled');
+      else header.classList.remove('scrolled');
+    });
+  </script>
+</body>
+</html>

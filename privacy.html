@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy</title>
+  <link rel="icon" type="image/png" href="9c2a929d0220d4029745e0a7aa361efc~tplv-tiktokx-cropcenter_1080_1080.png">
+  
+  <!-- Premium fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f5f5;
+      color: #1a1a1a;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Typography */
+    h1, h2, h3, .nav-link {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 2rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      background: rgba(245, 245, 245, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .logo {
+      height: 24px;
+      width: auto;
+      opacity: 0.9;
+      transition: opacity 0.3s;
+    }
+
+    .logo:hover {
+      opacity: 1;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 3rem;
+    }
+
+    .nav-links a {
+      color: #1a1a1a;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      opacity: 0.6;
+      transition: opacity 0.3s;
+    }
+
+    .nav-links a:hover {
+      opacity: 1;
+    }
+
+    .nav-links a.active {
+      opacity: 1;
+      color: #E81118;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: #1a1a1a;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Page Header */
+    .page-header {
+      padding: 8rem 4rem 3rem;
+      background: #f5f5f5;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .header-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .header-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      color: #999;
+      margin-bottom: 1rem;
+      font-weight: 400;
+    }
+
+    .header-title {
+      font-size: 4rem;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: #1a1a1a;
+      margin-bottom: 1rem;
+    }
+
+    .header-title span {
+      color: #E81118;
+    }
+
+    .header-meta {
+      display: flex;
+      gap: 2rem;
+      color: #999;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* Main Content */
+    .privacy-container {
+      max-width: 800px;
+      margin: 4rem auto;
+      padding: 0 4rem;
+    }
+
+    .privacy-section {
+      margin-bottom: 4rem;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+      color: #1a1a1a;
+      position: relative;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .section-title::before {
+      content: "—";
+      color: #E81118;
+      margin-right: 0.5rem;
+      font-weight: 400;
+    }
+
+    .privacy-text {
+      color: #666;
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+    }
+
+    .privacy-text strong {
+      color: #1a1a1a;
+      font-weight: 500;
+    }
+
+    /* Data Collection Grid */
+    .data-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .data-item {
+      background: #fff;
+      padding: 1.5rem;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .data-item h3 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #999;
+      margin-bottom: 0.5rem;
+    }
+
+    .data-item p {
+      color: #1a1a1a;
+      font-weight: 400;
+    }
+
+    /* List Styling */
+    .privacy-list {
+      list-style: none;
+      margin: 1.5rem 0;
+    }
+
+    .privacy-list li {
+      color: #666;
+      margin-bottom: 0.8rem;
+      padding-left: 1.5rem;
+      position: relative;
+      font-weight: 300;
+    }
+
+    .privacy-list li::before {
+      content: "—";
+      color: #E81118;
+      position: absolute;
+      left: 0;
+      opacity: 0.5;
+    }
+
+    /* Highlight Box */
+    .highlight-box {
+      background: #fff;
+      padding: 2rem;
+      margin: 2rem 0;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      border-left: 3px solid #E81118;
+    }
+
+    .highlight-box p {
+      color: #666;
+      font-style: italic;
+      margin-bottom: 0;
+    }
+
+    /* Security Note */
+    .security-note {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.5rem;
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      margin: 2rem 0;
+    }
+
+    .security-icon {
+      font-size: 2rem;
+      color: #E81118;
+      opacity: 0.5;
+    }
+
+    .security-note p {
+      color: #666;
+      margin-bottom: 0;
+      font-size: 0.95rem;
+    }
+
+    /* Contact Note */
+    .contact-note {
+      margin-top: 4rem;
+      padding: 2rem;
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      text-align: center;
+    }
+
+    .contact-note p {
+      color: #666;
+      margin-bottom: 1rem;
+    }
+
+    .contact-email {
+      display: inline-block;
+      color: #E81118;
+      text-decoration: none;
+      font-size: 1.2rem;
+      font-weight: 500;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s;
+    }
+
+    .contact-email:hover {
+      border-bottom-color: #E81118;
+    }
+
+    /* Footer */
+    footer {
+      padding: 2rem 4rem;
+      background: #f5f5f5;
+      border-top: 1px solid rgba(0, 0, 0, 0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: #999;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .footer-links a {
+      color: #999;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: #E81118;
+    }
+
+    .footer-links a.active {
+      color: #E81118;
+    }
+
+    /* Mobile Navigation */
+    .mobile-nav {
+      display: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header {
+        padding: 1.5rem 2rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      .page-header {
+        padding: 6rem 2rem 2rem;
+      }
+
+      .header-title {
+        font-size: 2.5rem;
+      }
+
+      .header-meta {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .privacy-container {
+        padding: 0 2rem;
+        margin: 2rem auto;
+      }
+
+      .section-title {
+        font-size: 1.3rem;
+      }
+
+      .data-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .security-note {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      footer {
+        padding: 1.5rem 2rem;
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+
+      .footer-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .mobile-nav.active {
+        display: flex;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: #fff;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+        z-index: 99;
+      }
+
+      .mobile-nav a {
+        color: #1a1a1a;
+        text-decoration: none;
+        font-size: 2rem;
+        font-weight: 400;
+        letter-spacing: -0.02em;
+        opacity: 0.8;
+        transition: opacity 0.3s;
+      }
+
+      .mobile-nav a:hover {
+        opacity: 1;
+        color: #E81118;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="home">
+      <img src="9c2a929d0220d4029745e0a7aa361efc~tplv-tiktokx-cropcenter_1080_1080.png" alt="Project Cartiez" class="logo">
+    </a>
+    
+    <nav class="nav-links">
+      <a href="home">Home</a>
+      <a href="home#all">Collection</a>
+      <a href="home#about" onclick="closeMenu()">Studio</a>
+      <a href="contact">Contact</a>
+      <a href="#" class="active">Privacy</a>
+    </nav>
+
+    <button class="mobile-menu-btn" id="menuBtn">
+      <i class="fas fa-bars"></i>
+    </button>
+  </header>
+
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="home" onclick="closeMenu()">Home</a>
+    <a href="home#all" onclick="closeMenu()">Collection</a>
+    <a href="home#about" onclick="closeMenu()">Studio</a>
+    <a href="contact" onclick="closeMenu()">Contact</a>
+    <a href="#" class="active" onclick="closeMenu()">Privacy</a>
+  </nav>
+
+  <main>
+    <div class="page-header">
+      <div class="header-content">
+        <h1 class="header-title">
+          Privacy<br>Policy<span>.</span>
+        </h1>
+        <div class="header-meta">
+          <span>Effective: February 2026</span>
+          <span>Version 2.0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="privacy-container">
+      <!-- Introduction -->
+      <div class="privacy-section">
+        <p class="privacy-text" style="font-size: 1.1rem; color: #1a1a1a;">
+          Your privacy matters to us. This policy outlines how we handle your information 
+          with transparency and respect. We collect only what's necessary to serve you.
+        </p>
+      </div>
+
+      <!-- Data Collection Grid -->
+      <div class="privacy-section">
+        <h2 class="section-title">Information We Collect</h2>
+        <div class="data-grid">
+          <div class="data-item">
+            <h3>Identity</h3>
+            <p>Name</p>
+          </div>
+          <div class="data-item">
+            <h3>Contact</h3>
+            <p>Phone Number</p>
+          </div>
+          <div class="data-item">
+            <h3>Location</h3>
+            <p>Delivery Address</p>
+          </div>
+          <div class="data-item">
+            <h3>Payment</h3>
+            <p>Processed securely</p>
+          </div>
+        </div>
+        <p class="privacy-text" style="margin-top: 1rem;">
+          Payment information is handled entirely by our payment partners. We never store 
+          or have direct access to your financial details.
+        </p>
+      </div>
+
+      <!-- How We Use Data -->
+      <div class="privacy-section">
+        <h2 class="section-title">How We Use Your Data</h2>
+        <ul class="privacy-list">
+          <li>Process and fulfill your orders</li>
+          <li>Communicate about delivery and updates</li>
+          <li>Improve our products and services</li>
+          <li>Maintain records of transactions</li>
+        </ul>
+        <p class="privacy-text">
+          We do not sell, rent, or trade your personal information. Your data stays with us 
+          and our trusted delivery partners only as necessary.
+        </p>
+      </div>
+
+      <!-- Security Highlight -->
+      <div class="highlight-box">
+        <p>
+          "We believe in minimal data collection. If we don't need it, we don't ask for it. 
+          Your trust is the foundation of our relationship."
+        </p>
+      </div>
+
+      <!-- Payments -->
+      <div class="privacy-section">
+        <h2 class="section-title">Payment Processing</h2>
+        <p class="privacy-text">
+          All payments are processed through secure third-party providers including KBZ Pay 
+          and Wave Pay. Your payment details are encrypted and never stored on our servers.
+        </p>
+      </div>
+
+      <!-- Shipping -->
+      <div class="privacy-section">
+        <h2 class="section-title">Delivery Partners</h2>
+        <p class="privacy-text">
+          To deliver your orders within Myanmar, we share your name, phone number, and 
+          address with our shipping partners. This information is used solely for delivery 
+          purposes and protected under confidentiality agreements.
+        </p>
+      </div>
+
+      <!-- Security Note -->
+      <div class="security-note">
+        <div class="security-icon">
+          <i class="fas fa-shield-alt"></i>
+        </div>
+        <p>
+          <strong>Data Security:</strong> While we implement industry-standard protections, 
+          no online system is completely secure. We encourage you to use our services with 
+          this understanding and take precautions with your personal information.
+        </p>
+      </div>
+
+      <!-- Third Party -->
+      <div class="privacy-section">
+        <h2 class="section-title">Third-Party Links</h2>
+        <p class="privacy-text">
+          Our site may contain links to external platforms. We are not responsible for the 
+          privacy practices or content of these third-party websites. We recommend reviewing 
+          their policies before engaging.
+        </p>
+      </div>
+
+      <!-- Policy Updates -->
+      <div class="privacy-section">
+        <h2 class="section-title">Policy Updates</h2>
+        <p class="privacy-text">
+          This privacy policy may be updated periodically to reflect changes in our practices 
+          or legal requirements. The effective date at the top of this page indicates when 
+          the latest revisions were made.
+        </p>
+      </div>
+
+      <!-- Contact Note -->
+      <div class="contact-note">
+        <p>Questions about your data or our practices?</p>
+        <a href="mailto:projectcartiez@gmail.com" class="contact-email">
+          projectcartiez@gmail.com
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="terms">Terms</a>
+      <a href="#" class="active">Privacy</a>
+      <a href="contact">Contact</a>
+    </div>
+    <div class="copyright">
+      © 2026 Project Cartiez
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu functionality
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    const body = document.body;
+
+    function toggleMenu() {
+      mobileNav.classList.toggle('active');
+      body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : '';
+      
+      const icon = menuBtn.querySelector('i');
+      if (mobileNav.classList.contains('active')) {
+        icon.classList.remove('fa-bars');
+        icon.classList.add('fa-times');
+      } else {
+        icon.classList.remove('fa-times');
+        icon.classList.add('fa-bars');
+      }
+    }
+
+    function closeMenu() {
+      mobileNav.classList.remove('active');
+      body.style.overflow = '';
+      const icon = menuBtn.querySelector('i');
+      icon.classList.remove('fa-times');
+      icon.classList.add('fa-bars');
+    }
+
+    menuBtn.addEventListener('click', toggleMenu);
+
+    // Close menu on escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileNav.classList.contains('active')) {
+        closeMenu();
+      }
+    });
+
+    // Close menu when clicking a link
+    document.querySelectorAll('.mobile-nav a').forEach(link => {
+      link.addEventListener('click', closeMenu);
+    });
+  </script>
+</body>
+</html>

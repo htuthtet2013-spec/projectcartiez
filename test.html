@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store Owner? | Countdown</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background-image: radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.1) 0%, transparent 50%),
+                              radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.1) 0%, transparent 50%);
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .header {
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #aaa;
+            margin-bottom: 30px;
+        }
+        
+        .password-section {
+            background-color: rgba(20, 20, 30, 0.8);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .password-input-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .password-input {
+            width: 100%;
+            max-width: 400px;
+            padding: 15px 20px;
+            border: 2px solid #444;
+            border-radius: 10px;
+            background-color: rgba(10, 10, 15, 0.8);
+            color: white;
+            font-size: 1.2rem;
+            text-align: center;
+            outline: none;
+            transition: all 0.3s;
+        }
+        
+        .password-input:focus {
+            border-color: #6c63ff;
+            box-shadow: 0 0 15px rgba(108, 99, 255, 0.5);
+        }
+        
+        .submit-btn {
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #6c63ff, #9a94ff);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(108, 99, 255, 0.4);
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(108, 99, 255, 0.6);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        .countdown-section {
+            display: none;
+            background-color: rgba(20, 20, 30, 0.8);
+            border-radius: 15px;
+            padding: 40px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .countdown-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 150px;
+        }
+        
+        .countdown-value {
+            font-size: 5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #6c63ff, #ff6b9d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            line-height: 1;
+        }
+        
+        .countdown-label {
+            font-size: 1.2rem;
+            color: #aaa;
+            margin-top: 10px;
+            letter-spacing: 1px;
+        }
+        
+        .message {
+            font-size: 1.5rem;
+            margin-top: 30px;
+            color: #ddd;
+            line-height: 1.5;
+        }
+        
+        .error-message {
+            color: #ff6b6b;
+            margin-top: 15px;
+            font-size: 1rem;
+            min-height: 24px;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .footer a {
+            color: #9a94ff;
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .store-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: #6c63ff;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .countdown-value {
+                font-size: 3.5rem;
+            }
+            
+            .countdown-item {
+                min-width: 120px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .password-section, .countdown-section {
+                padding: 20px;
+            }
+            
+            .countdown-value {
+                font-size: 2.8rem;
+            }
+            
+            .countdown-item {
+                min-width: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="store-icon">
+                <i class="fas fa-store"></i>
+            </div>
+            <h1>Store Owner?</h1>
+            <div class="subtitle">Access requires authentication</div>
+        </div>
+        
+        <div class="password-section" id="passwordSection">
+            <div class="password-input-container">
+                <input type="password" class="password-input" id="passwordInput" placeholder="Enter password to continue..." autocomplete="off">
+                <button class="submit-btn" id="submitBtn">
+                    <i class="fas fa-lock-open"></i> Access Countdown
+                </button>
+                <div class="error-message" id="errorMessage"></div>
+            </div>
+        </div>
+        
+        <div class="countdown-section" id="countdownSection">
+            <h2>COUNTDOWN TO LAUNCH</h2>
+            <div class="countdown-container">
+                <div class="countdown-item">
+                    <div class="countdown-value" id="days">0</div>
+                    <div class="countdown-label">DAYS</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="hours">23</div>
+                    <div class="countdown-label">HOURS</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="minutes">42</div>
+                    <div class="countdown-label">MINUTES</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="seconds">25</div>
+                    <div class="countdown-label">SECONDS</div>
+                </div>
+            </div>
+            <div class="message" id="countdownMessage">
+                The store will be available soon. Stay tuned for updates!
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2023 Store Owner? Countdown. Inspired by <a href="https://www.noreplacementsfound.club/password" target="_blank">noreplacementsfound.club</a></p>
+            <p>This is a demonstration website. Password: "access123"</p>
+        </div>
+    </div>
+
+    <script>
+        // Password configuration
+        const CORRECT_PASSWORD = "access123";
+        const passwordInput = document.getElementById('passwordInput');
+        const submitBtn = document.getElementById('submitBtn');
+        const errorMessage = document.getElementById('errorMessage');
+        const passwordSection = document.getElementById('passwordSection');
+        const countdownSection = document.getElementById('countdownSection');
+        
+        // Countdown elements
+        const daysElement = document.getElementById('days');
+        const hoursElement = document.getElementById('hours');
+        const minutesElement = document.getElementById('minutes');
+        const secondsElement = document.getElementById('seconds');
+        const countdownMessage = document.getElementById('countdownMessage');
+        
+        // Set target date for countdown (7 days from now)
+        const targetDate = new Date();
+        targetDate.setDate(targetDate.getDate() + 7);
+        targetDate.setHours(23, 42, 25, 0);
+        
+        // Password submission handler
+        submitBtn.addEventListener('click', checkPassword);
+        passwordInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkPassword();
+            }
+        });
+        
+        function checkPassword() {
+            const enteredPassword = passwordInput.value.trim();
+            
+            if (enteredPassword === "") {
+                showError("Please enter a password");
+                return;
+            }
+            
+            if (enteredPassword === CORRECT_PASSWORD) {
+                // Correct password - show countdown
+                passwordSection.style.display = "none";
+                countdownSection.style.display = "block";
+                startCountdown();
+            } else {
+                // Incorrect password
+                showError("Incorrect password. Try again.");
+                // Shake animation for wrong password
+                passwordInput.style.animation = "none";
+                setTimeout(() => {
+                    passwordInput.style.animation = "shake 0.5s";
+                }, 10);
+            }
+        }
+        
+        function showError(message) {
+            errorMessage.textContent = message;
+            setTimeout(() => {
+                errorMessage.textContent = "";
+            }, 3000);
+        }
+        
+        // Countdown timer function
+        function startCountdown() {
+            function updateCountdown() {
+                const now = new Date().getTime();
+                const distance = targetDate.getTime() - now;
+                
+                // If countdown is over
+                if (distance < 0) {
+                    daysElement.textContent = "0";
+                    hoursElement.textContent = "0";
+                    minutesElement.textContent = "0";
+                    secondsElement.textContent = "0";
+                    countdownMessage.textContent = "The store is now available!";
+                    return;
+                }
+                
+                // Calculate time units
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                // Update display
+                daysElement.textContent = days.toString().padStart(2, '0');
+                hoursElement.textContent = hours.toString().padStart(2, '0');
+                minutesElement.textContent = minutes.toString().padStart(2, '0');
+                secondsElement.textContent = seconds.toString().padStart(2, '0');
+            }
+            
+            // Update immediately and then every second
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        }
+        
+        // Add shake animation for wrong password
+        const styleSheet = document.createElement('style');
+        styleSheet.textContent = `
+            @keyframes shake {
+                0% { transform: translateX(0); }
+                25% { transform: translateX(-10px); }
+                50% { transform: translateX(10px); }
+                75% { transform: translateX(-10px); }
+                100% { transform: translateX(0); }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+        
+        // Demo: Auto-fill password for demonstration after 3 seconds
+        setTimeout(() => {
+            if (!countdownSection.style.display || countdownSection.style.display === "none") {
+                passwordInput.value = CORRECT_PASSWORD;
+                passwordInput.placeholder = "Password auto-filled for demo";
+            }
+        }, 3000);
+    </script>
+</body>
+</html>

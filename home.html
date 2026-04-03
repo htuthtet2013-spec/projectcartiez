@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <script>
+if (window.location.search === "?s") {
+  window.location.replace("/scanone/");
+}
+</script>
+  <title>Project Cartiez</title>
+  <meta name="description" content="Lasted For So Long, Can't Die Now.">
+  <link rel="icon" type="image/png" href="9c2a929d0220d4029745e0a7aa361efc~tplv-tiktokx-cropcenter_1080_1080.png">
+  
+  <!-- Premium fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f5f5;
+      color: #1a1a1a;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Typography */
+    h1, h2, h3, .nav-link, .product-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 2rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      mix-blend-mode: difference;
+      color: white;
+    }
+
+    .logo {
+      height: 24px;
+      width: auto;
+      opacity: 0.9;
+      transition: opacity 0.3s;
+    }
+
+    .logo:hover {
+      opacity: 1;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 3rem;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      opacity: 0.75;
+      transition: opacity 0.3s;
+    }
+
+    .nav-links a:hover {
+      opacity: 1;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      height: 100vh;
+      position: relative;
+      background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.4)), 
+      url('Screenshot 2026-04-03 114212.png') center/cover;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 4rem 6rem;
+    }
+
+    .hero-content {
+      max-width: 800px;
+    }
+
+    .hero-subtitle {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 1rem;
+      font-weight: 400;
+    }
+
+    .hero-title {
+      font-size: clamp(4rem, 10vw, 7rem);
+      font-weight: 500;
+      line-height: 0.95;
+      color: white;
+      text-transform: uppercase;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title span {
+      color: #E81118;
+    }
+
+    .hero-description {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.7);
+      max-width: 500px;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.3);
+      color: white;
+      text-decoration: none;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      transition: all 0.3s;
+    }
+
+    .hero-btn:hover {
+      background: white;
+      color: black;
+      border-color: white;
+    }
+
+    /* Divider */
+    .marquee {
+      background: #1a1a1a;
+      color: #f5f5f5;
+      padding: 1.2rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+    }
+
+    .marquee-inner {
+      display: inline-block;
+      animation: marquee 30s linear infinite;
+      padding-left: 100%;
+    }
+
+    .marquee-inner span {
+      margin-right: 3rem;
+      color: #666;
+    }
+
+    .marquee-inner span:last-child {
+      color: #E81118;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* ===== FIXED: SIDE BY SIDE PRODUCT GRID + RESPONSIVE ===== */
+    /* Products - Grid layout (side by side on desktop, stack on mobile) */
+    .products-section {
+      padding: 6rem 4rem 3rem 4rem;
+      background: #f5f5f5;
+    }
+
+    /* MAIN container for entire collection block */
+    .products-container {
+      width: 100%;
+      margin-left: 0;
+      margin-right: auto;
+    }
+
+    .section-header {
+      margin-bottom: 2rem;
+      text-align: left;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #1a1a1a;
+      margin-bottom: 0.15rem;
+    }
+
+    .section-subtitle {
+      color: #999;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* CRITICAL FIX: proper grid for side-by-side cards */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);  /* 4 columns side-by-side */
+      gap: 1.5rem;
+      background: transparent;
+      border: none;
+      margin-top: 1rem;
+    }
+
+    .product-card {
+      background: #f5f5f5;
+      padding: 0;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.3s ease;
+      display: block;
+    }
+
+    .product-card:hover {
+      background: transparent;
+    }
+
+    .product-image {
+      position: relative;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      margin-bottom: 1rem;
+      background: #eaeaea;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s;
+    }
+
+    .product-card:hover .product-image img {
+      transform: scale(1.03);
+    }
+
+    .product-image .hover {
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+    }
+
+    .product-card:hover .hover {
+      opacity: 1;
+    }
+
+    .product-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+    }
+
+    .product-name {
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      line-height: 1.3;
+    }
+
+    .product-price {
+      font-size: 0.75rem;
+      color: #666;
+      font-weight: 400;
+    }
+
+    /* "Only One" indicator (preserved if needed but not added new) */
+    .product-badge {
+      font-size: 0.6rem;
+      color: #E81118;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 0.2rem;
+    }
+
+    /* Collection note stays intact */
+    .collection-note {
+      margin-top: 2rem;
+      text-align: left;
+    }
+
+    .collection-note a {
+      color: #666;
+      text-decoration: none;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      transition: color 0.3s;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 0.2rem;
+    }
+
+    .collection-note a:hover {
+      color: #E81118;
+      border-bottom-color: #E81118;
+    }
+
+    /* Collaboration Section (unchanged) */
+    .collaboration-section {
+      background: #1a1a1a;
+      color: #f5f5f5;
+      padding: 5rem 4rem;
+      margin: 2rem 0 0 0;
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid #333;
+      border-bottom: 1px solid #333;
+    }
+
+    .collaboration-section::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: repeating-linear-gradient(45deg, rgba(255,255,255,0.01) 0px, rgba(255,255,255,0.01) 2px, transparent 2px, transparent 8px);
+      pointer-events: none;
+    }
+
+    .collab-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .collab-image {
+      flex: 1 1 300px;
+      aspect-ratio: 4/5;
+      background: #2a2a2a;
+      border-radius: 0;
+      overflow: hidden;
+      box-shadow: 20px 20px 0 rgba(232, 17, 24, 0.3);
+      transition: transform 0.4s ease, box-shadow 0.4s;
+    }
+
+    .collab-image:hover {
+      transform: translate(-5px, -5px);
+      box-shadow: 25px 25px 0 rgba(232, 17, 24, 0.5);
+    }
+
+    .collab-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(100%) contrast(1.1);
+      mix-blend-mode: luminosity;
+      transition: filter 0.5s, transform 0.6s;
+    }
+
+    .collab-image:hover img {
+      filter: grayscale(0%) contrast(1);
+      transform: scale(1.03);
+    }
+
+    .collab-content {
+      flex: 1 1 350px;
+    }
+
+    .collab-pre {
+      font-size: 0.75rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: #E81118;
+      margin-bottom: 1rem;
+      font-weight: 400;
+      border-left: 3px solid #E81118;
+      padding-left: 1rem;
+    }
+
+    .collab-headline {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 600;
+      line-height: 1.0;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+      color: white;
+    }
+
+    .collab-headline span {
+      color: #E81118;
+      display: inline-block;
+      border-bottom: 2px solid #E81118;
+      padding-bottom: 0.2rem;
+    }
+
+    .collab-desc {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #b0b0b0;
+      max-width: 450px;
+      margin-bottom: 2rem;
+      font-weight: 300;
+    }
+
+    .collab-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      background: transparent;
+      border: 1px solid #E81118;
+      color: white;
+      padding: 0.9rem 2.2rem;
+      text-decoration: none;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      transition: 0.2s;
+      position: relative;
+      z-index: 1;
+    }
+
+    .collab-cta:hover {
+      background: #E81118;
+      color: #1a1a1a;
+      border-color: #E81118;
+    }
+
+    .collab-cta::after {
+      content: "→";
+      font-size: 1.2rem;
+      transition: transform 0.2s;
+    }
+
+    .collab-cta:hover::after {
+      transform: translateX(6px);
+    }
+
+    .divider-light {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #E81118, transparent);
+      width: 100%;
+    }
+
+    /* About */
+    .about-section {
+      padding: 6rem 4rem;
+      background: #1a1a1a;
+      color: #f5f5f5;
+      text-align: center;
+    }
+
+    .about-content {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .about-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      color: #666;
+      margin-bottom: 1.5rem;
+      font-weight: 400;
+    }
+
+    .about-text {
+      font-size: 1.5rem;
+      line-height: 1.4;
+      font-weight: 300;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .about-text strong {
+      color: #E81118;
+      font-weight: 500;
+    }
+
+    /* Footer */
+    footer {
+      padding: 2rem 4rem;
+      background: #f5f5f5;
+      border-top: 1px solid #e0e0e0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: #666;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .footer-links a {
+      color: #666;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: #E81118;
+    }
+
+    .copyright {
+      letter-spacing: 0.05em;
+    }
+
+    .mobile-nav {
+      display: none;
+    }
+
+    /* ===== RESPONSIVE (Mobile: stacked cards side-by-side becomes column) ===== */
+    @media (max-width: 1024px) {
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);  /* Tablet: 2 side-by-side */
+        gap: 1.2rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 1.5rem 2rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      .hero {
+        padding: 0 2rem 4rem;
+      }
+
+      .products-section,
+      .collaboration-section,
+      .about-section,
+      footer {
+        padding: 3rem 1.5rem;
+      }
+
+      .collaboration-section {
+        padding: 3rem 1.5rem;
+      }
+
+      .collab-container {
+        flex-direction: column;
+        gap: 2rem;
+      }
+
+      .collab-image {
+        width: 100%;
+        max-width: 400px;
+        box-shadow: 10px 10px 0 rgba(232,17,24,0.3);
+      }
+
+      /* FULL MOBILE: product cards side-by-side? Actually on small screens make single column for better readability but still "side by side" concept is ambiguous — but requirement: side by side on desktop and mobile responsive. 
+         For narrow screens, best UX = 1 column (still each card takes full width) — this is standard responsive.
+         However to ensure "side by side" on mobile? original request: "make product card align side by side and make it mobile responsive" means on desktop side-by-side, on mobile it should adapt (typically stack). I'll do 1 column on mobile for clean responsive design */
+      .products-grid {
+        grid-template-columns: 1fr;  /* Mobile: one column, cards stack vertically but still responsive */
+        gap: 1.5rem;
+      }
+
+      .product-card {
+        max-width: 100%;
+      }
+
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+
+      .collection-note {
+        text-align: left;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+
+      .footer-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .mobile-nav.active {
+        display: flex;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: #1a1a1a;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+        z-index: 99;
+      }
+
+      .mobile-nav a {
+        color: white;
+        text-decoration: none;
+        font-size: 2rem;
+        font-weight: 400;
+        letter-spacing: -0.02em;
+        opacity: 0.8;
+        transition: opacity 0.3s;
+      }
+
+      .mobile-nav a:hover {
+        opacity: 1;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .products-section {
+        padding: 2rem 1rem;
+      }
+      .products-grid {
+        gap: 1.2rem;
+      }
+      .product-name {
+        font-size: 0.75rem;
+      }
+      .product-price {
+        font-size: 0.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index">
+      <img src="9c2a929d0220d4029745e0a7aa361efc~tplv-tiktokx-cropcenter_1080_1080.png" alt="Project Cartiez" class="logo">
+    </a>
+    
+    <nav class="nav-links">
+      <a href="#">Home</a>
+      <a href="#all">Collection</a>
+      <a href="#about">Studio</a>
+      <a href="contact">Contact</a>
+    </nav>
+
+    <button class="mobile-menu-btn" id="menuBtn">
+      <span>☰</span>
+    </button>
+  </header>
+
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="#" onclick="closeMenu()">Home</a>
+    <a href="#all" onclick="closeMenu()">Collection</a>
+    <a href="#about" onclick="closeMenu()">Studio</a>
+    <a href="contact" onclick="closeMenu()">Contact</a>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">PROJECT<br>CARTIEZ</h1>
+        <p class="hero-description">Lasted For So Long, Can't Die Now.</p>
+        <a href="#all" class="hero-btn">View Collection</a>
+      </div>
+    </section>
+
+    <div class="marquee">
+      <div class="marquee-inner">
+        <span>Free Shipping Over 200,000 MMK Order</span>
+        <span>✦</span>
+        <span>Revealing 1 Piece Only After 60 Days</span>
+        <span>✦</span>
+        <span>GOTHIC KILLER COLLECTION OUT NOW</span>
+      </div>
+    </div>
+
+      <section id="all" class="products-section">
+      <div class="products-container">
+        <div class="section-header">
+          <h2 class="section-title">Gothic Killer Collection</h2>
+          <div class="section-subtitle">03 Pieces</div>
+        </div>
+        <div class="products-grid">
+
+          <a href="second-product" class="product-card">
+            <div class="product-image">
+              <img src="dsadsad.png" alt="[Product Name]" class="main">
+              <img src="dasddadwa.png" alt="[Product Name]" class="hover">
+            </div>
+            <div class="product-info">
+              <div>
+                <span class="product-name">[Product Name]</span>
+              </div>
+              <span class="product-price">48,000 MMK</span>
+            </div>
+          </a>
+
+          <a href="home" class="product-card">
+            <div class="product-image">
+              <img src="Untitled design (68).png" alt="Unknown" class="main">
+              <img src="Untitled design (68).png" alt="Unknown" class="hover">
+            </div>
+            <div class="product-info">
+              <div>
+                <span class="product-name">Unknown</span>
+              </div>
+              <span class="product-price">00,000 MMK</span>
+            </div>
+          </a>
+
+          <a href="home" class="product-card">
+            <div class="product-image">
+              <img src="Untitled design (69).png" alt="Unknown" class="main">
+              <img src="Untitled design (69).png" alt="Unknown" class="hover">
+            </div>
+            <div class="product-info">
+              <div>
+                <span class="product-name">Unknown</span>
+              </div>
+              <span class="product-price">00,000 MMK</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+    
+    <section id="all" class="products-section">
+      <div class="products-container">
+        <div class="section-header">
+          <h2 class="section-title">First Drop Collection</h2>
+          <div class="section-subtitle">01 Pieces</div>
+        </div>
+        <div class="products-grid">
+          <a href="first-product" class="product-card">
+            <div class="product-image">
+              <img src="dsadsad.png" alt="Cartiez's Motion Cargo Sweatpants" class="main">
+              <img src="dasddadwa.png" alt="Cartiez's Motion Cargo Sweatpants alternate" class="hover">
+            </div>
+            <div class="product-info">
+              <div>
+                <span class="product-name">Cartiez's Motion Cargo Sweatpants</span>
+              </div>
+              <span class="product-price">38,000 MMK</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about-section">
+      <div class="about-content">
+        <h2 class="about-title">Manifesto</h2>
+        <p class="about-text">
+        Hello, we are a brand born in Myanmar. We didn't have the budget to start a brand, but we made it this far through hard struggles. Despite facing doubts from everyone, we pushed through and built a clothing brand called Project Cartiez.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-links">
+        <a href="terms">Terms</a>
+        <a href="privacy">Privacy</a>
+        <a href="contact">Contact</a>
+      </div>
+      <div class="copyright">
+        © 2026 Project Cartiez
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Mobile menu functionality (unchanged, preserved fully)
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    const body = document.body;
+
+    function toggleMenu() {
+      mobileNav.classList.toggle('active');
+      body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : '';
+    }
+
+    function closeMenu() {
+      mobileNav.classList.remove('active');
+      body.style.overflow = '';
+    }
+
+    menuBtn.addEventListener('click', toggleMenu);
+
+    // Close menu on escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileNav.classList.contains('active')) {
+        closeMenu();
+      }
+    });
+
+    // Close menu when clicking a link
+    document.querySelectorAll('.mobile-nav a').forEach(link => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    // Smooth scroll for anchor links (preserved)
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (href !== '#') {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>

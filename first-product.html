@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cartiez's Motion Cargo Pants</title>
+<link rel="icon" type="image/png" href="9c2a929d0220d4029745e0a7aa361efc~tplv-tiktokx-cropcenter_1080_1080.png">
+
+<!-- Premium fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #f5f5f5;
+  color: #1a1a1a;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typography */
+h1, h2, h3, h4, .nav-link {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+/* Header */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 2rem 4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  background: rgba(245, 245, 245, 0.9);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.logo {
+  height: 24px;
+  width: auto;
+  opacity: 0.9;
+  transition: opacity 0.3s;
+}
+
+.logo:hover {
+  opacity: 1;
+}
+
+.nav-links {
+  display: flex;
+  gap: 3rem;
+}
+
+.nav-links a {
+  color: #1a1a1a;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  transition: opacity 0.3s;
+}
+
+.nav-links a:hover {
+  opacity: 1;
+}
+
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: #1a1a1a;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* Product Page */
+.product-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 8rem 4rem 4rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+}
+
+/* Gallery */
+.gallery {
+  position: relative;
+}
+
+.main-image {
+  aspect-ratio: 4/5;
+  background: #fff;
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+
+.main-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s;
+}
+
+.main-image:hover img {
+  transform: scale(1.02);
+}
+
+.thumbnail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.thumbnail {
+  aspect-ratio: 1/1;
+  background: #fff;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.3s;
+  overflow: hidden;
+}
+
+.thumbnail:hover {
+  opacity: 1;
+}
+
+.thumbnail.active {
+  opacity: 1;
+  outline: 1px solid #E81118;
+}
+
+.thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Product Info */
+.product-info {
+  padding-top: 2rem;
+}
+
+.breadcrumb {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #999;
+  margin-bottom: 1.5rem;
+}
+
+.breadcrumb a {
+  color: #999;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.breadcrumb a:hover {
+  color: #E81118;
+}
+
+.breadcrumb span {
+  color: #666;
+}
+
+.product-title {
+  font-size: 2.5rem;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+  color: #1a1a1a;
+}
+
+.product-subtitle {
+  font-size: 1rem;
+  color: #999;
+  font-weight: 300;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Price */
+.price-container {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.price {
+  font-size: 2rem;
+  font-weight: 500;
+  color: #1a1a1a;
+}
+
+.currency {
+  font-size: 1rem;
+  color: #999;
+  font-weight: 300;
+}
+
+/* Edition Badge */
+.edition-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  margin-bottom: 2rem;
+}
+
+.edition-badge i {
+  color: #E81118;
+  font-size: 1rem;
+}
+
+.edition-badge span {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #666;
+}
+
+.edition-badge strong {
+  color: #1a1a1a;
+  font-weight: 500;
+  margin-left: 0.3rem;
+}
+
+/* Description */
+.description {
+  margin-bottom: 2.5rem;
+}
+
+.description h3 {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #999;
+  margin-bottom: 1rem;
+}
+
+.description p {
+  color: #666;
+  font-weight: 300;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+/* Features */
+.features {
+  margin-bottom: 2.5rem;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.feature-item:last-child {
+  border-bottom: none;
+}
+
+.feature-icon {
+  width: 24px;
+  color: #E81118;
+  opacity: 0.7;
+  font-size: 1rem;
+}
+
+.feature-text {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.feature-text strong {
+  color: #1a1a1a;
+  font-weight: 500;
+  margin-right: 0.5rem;
+}
+
+/* Size */
+.size-container {
+  margin-bottom: 2rem;
+}
+
+.size-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.size-label h3 {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #999;
+}
+
+.size-guide {
+  font-size: 0.8rem;
+  color: #999;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: all 0.3s;
+}
+
+.size-guide:hover {
+  color: #E81118;
+  border-bottom-color: #E81118;
+}
+
+.size-options {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.size-option {
+  min-width: 60px;
+  padding: 0.8rem;
+  background: transparent;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-align: center;
+}
+
+.size-option:hover {
+  border-color: #E81118;
+  color: #E81118;
+}
+
+.size-option.selected {
+  background: #1a1a1a;
+  border-color: #1a1a1a;
+  color: #fff;
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.add-to-cart {
+  flex: 2;
+  padding: 1rem;
+  background: #1a1a1a;
+  border: none;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.add-to-cart:hover {
+  background: #E81118;
+}
+
+.wishlist {
+  flex: 0.5;
+  padding: 1rem;
+  background: transparent;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  color: #666;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 1rem;
+}
+
+.wishlist:hover {
+  border-color: #E81118;
+  color: #E81118;
+}
+
+/* Contact CTA */
+.contact-cta {
+  text-align: center;
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.contact-cta p {
+  color: #666;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.contact-cta a {
+  color: #E81118;
+  text-decoration: none;
+  font-weight: 500;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s;
+}
+
+.contact-cta a:hover {
+  border-bottom-color: #E81118;
+}
+
+/* Footer */
+footer {
+  padding: 2rem 4rem;
+  background: #f5f5f5;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: #999;
+}
+
+.footer-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.footer-links a {
+  color: #999;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover {
+  color: #E81118;
+}
+
+/* Mobile Navigation */
+.mobile-nav {
+  display: none;
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+  .product-container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 6rem 2rem 2rem;
+  }
+
+  .product-info {
+    padding-top: 0;
+  }
+
+  .product-title {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  header {
+    padding: 1.5rem 2rem;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: block;
+  }
+
+  .product-container {
+    padding: 5rem 1.5rem 2rem;
+  }
+
+  .thumbnail-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+
+  .wishlist {
+    flex: auto;
+  }
+
+  footer {
+    padding: 1.5rem 2rem;
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .mobile-nav.active {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: #fff;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    z-index: 99;
+  }
+
+  .mobile-nav a {
+    color: #1a1a1a;
+    text-decoration: none;
+    font-size: 2rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    opacity: 0.8;
+    transition: opacity 0.3s;
+  }
+
+  .mobile-nav a:hover {
+    opacity: 1;
+    color: #E81118;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="home">
+    <img src="9c2a929d0220d4029745e0a7aa361efc~tplv-tiktokx-cropcenter_1080_1080.png" alt="Project Cartiez" class="logo">
+  </a>
+  
+  <nav class="nav-links">
+    <a href="home">Home</a>
+    <a href="home#all">Collection</a>
+    <a href="#about" onclick="closeMenu()">Studio</a>
+    <a href="contact">Contact</a>
+  </nav>
+
+  <button class="mobile-menu-btn" id="menuBtn">
+    <i class="fas fa-bars"></i>
+  </button>
+</header>
+
+<nav class="mobile-nav" id="mobileNav">
+  <a href="home" onclick="closeMenu()">Home</a>
+  <a href="home#all" onclick="closeMenu()">Collection</a>
+  <a href="home#about" onclick="closeMenu()">Studio</a>
+  <a href="contact" onclick="closeMenu()">Contact</a>
+</nav>
+
+<main class="product-container">
+  <!-- Gallery Section -->
+  <div class="gallery">
+    <div class="main-image" id="mainImage">
+      <img src="dsadsad.png" alt="Cartiez's Motion Cargo Pants" id="mainImg">
+    </div>
+    <div class="thumbnail-grid">
+      <div class="thumbnail active" onclick="changeImage('dsadsad.png', this)">
+        <img src="dsadsad.png" alt="Front view">
+      </div>
+      <div class="thumbnail" onclick="changeImage('dasddadwa.png', this)">
+        <img src="dasddadwa.png" alt="Back view">
+      </div>
+      <div class="thumbnail" onclick="changeImage('product.png', this)">
+        <img src="product.png" alt="Detail view">
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Info Section -->
+  <div class="product-info">
+    <div class="breadcrumb">
+      <a href="home">Home</a> / <a href="home#all">Collection</a> / <span>Cartiez's Motion Cargo Pants</span>
+    </div>
+
+    <h1 class="product-title">Cartiez's Motion<br>Cargo Pants</h1>
+    <div class="product-subtitle">Limited Edition · 1 of 1 Worldwide</div>
+
+    <div class="price-container">
+      <span class="price">38,000</span>
+      <span class="currency">MMK</span>
+    </div>
+
+    <div class="edition-badge">
+      <i class="fas fa-star"></i>
+      <span>Exclusive Piece · <strong>Only One Available</strong></span>
+    </div>
+
+    <div class="description">
+      <h3>About this piece</h3>
+      <p>
+        The Motion Cargo represents a moment in time, a singular piece that embodies 
+        the resilience and vision of Project Cartiez. Crafted for those who understand 
+        that true style is about presence, not abundance.
+      </p>
+    </div>
+
+    <div class="features">
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fas fa-palette"></i></div>
+        <div class="feature-text"><strong>Colorway:</strong>Greenish Gray</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fas fa-ruler"></i></div>
+        <div class="feature-text"><strong>Size:</strong> Free (fits most)</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fas fa-map-pin"></i></div>
+        <div class="feature-text"><strong>Origin:</strong> Made in Myanmar</div>
+      </div>
+    </div>
+
+    <div class="size-container">
+      <div class="size-options">
+        <div class="size-option selected">Free Size</div>
+      </div>
+    </div>
+
+    <div class="action-buttons">
+      <a href="https://t.me/project_cartiez" target="_blank" style="flex: 2; text-decoration: none;">
+        <button class="add-to-cart">Inquire to Purchase</button>
+      </a>
+    </div>
+
+    <div class="contact-cta">
+      <p>This piece is the only one in existence.</p>
+      <a href="https://t.me/project_cartiez" target="_blank">Contact us on Telegram →</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-links">
+    <a href="terms">Terms</a>
+    <a href="privacy">Privacy</a>
+    <a href="contact">Contact</a>
+  </div>
+  <div class="copyright">
+    © 2026 Project Cartiez
+  </div>
+</footer>
+
+<script>
+// Image gallery functionality
+function changeImage(src, element) {
+  document.getElementById('mainImg').src = src;
+  
+  // Update active thumbnail
+  document.querySelectorAll('.thumbnail').forEach(thumb => {
+    thumb.classList.remove('active');
+  });
+  element.classList.add('active');
+}
+
+// Mobile menu functionality
+const menuBtn = document.getElementById('menuBtn');
+const mobileNav = document.getElementById('mobileNav');
+const body = document.body;
+
+function toggleMenu() {
+  mobileNav.classList.toggle('active');
+  body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : '';
+  
+  const icon = menuBtn.querySelector('i');
+  if (mobileNav.classList.contains('active')) {
+    icon.classList.remove('fa-bars');
+    icon.classList.add('fa-times');
+  } else {
+    icon.classList.remove('fa-times');
+    icon.classList.add('fa-bars');
+  }
+}
+
+function closeMenu() {
+  mobileNav.classList.remove('active');
+  body.style.overflow = '';
+  const icon = menuBtn.querySelector('i');
+  icon.classList.remove('fa-times');
+  icon.classList.add('fa-bars');
+}
+
+menuBtn.addEventListener('click', toggleMenu);
+
+// Close menu on escape key
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && mobileNav.classList.contains('active')) {
+    closeMenu();
+  }
+});
+
+// Close menu when clicking a link
+document.querySelectorAll('.mobile-nav a').forEach(link => {
+  link.addEventListener('click', closeMenu);
+});
+</script>
+
+</body>
+</html>

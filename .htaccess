@@ -1,0 +1,7 @@
+# Turn on URL rewriting
+RewriteEngine On
+
+# If a folder or file doesn't exist, try adding .html
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.html -f
+RewriteRule ^([^/]+)$ $1.html [L]

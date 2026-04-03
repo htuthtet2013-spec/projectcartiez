@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cartiez Project</title>
+  <link rel="icon" type="image/png" href="//exeptstudios.com/cdn/shop/files/exept_sticker.png?crop=center&height=32&v=1708970238&width=32">
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background:#fff;
+      color:#000;
+    }
+
+    a { text-decoration:none; color:inherit; }
+    img { max-width:100%; display:block; }
+
+    /* Announcement */
+    .announcement {
+      background:#000;
+      color:#fff;
+      text-align:center;
+      padding:12px;
+      font-size:13px;
+      letter-spacing:1px;
+      text-transform:uppercase;
+    }
+
+    /* Header */
+    header {
+      position:absolute;
+      top:48px;
+      width:100%;
+      z-index:10;
+      padding:24px 64px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      color:#fff;
+    }
+
+    header nav a {
+      margin-right:28px;
+      font-size:14px;
+      font-weight:500;
+      opacity:.9;
+    }
+
+    header nav a:hover { opacity:1; }
+
+    header img {
+      height:28px;
+    }
+
+    /* Hero */
+    .hero {
+      height:100vh;
+      background:
+        linear-gradient(to bottom, rgba(0,0,0,.35), rgba(0,0,0,.6)),
+        url('https://exeptstudios.com/cdn/shop/files/64ED3F95-320F-4F34-AC0A-374F6BFF14A4.jpg?v=1764569251&width=1920') center/cover no-repeat;
+    }
+
+    /* Moving Divider - IMPROVED */
+    .divider-container {
+      overflow: hidden;
+      border-top:1px solid #eee;
+      border-bottom:1px solid #eee;
+    }
+    
+    .divider {
+      display: flex;
+      width: fit-content;
+      white-space: nowrap;
+    }
+    
+    .divider-track {
+      display: flex;
+      padding: 24px 0;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      opacity: .7;
+      animation: marquee 20s linear infinite;
+    }
+    
+    .divider-item {
+      padding: 0 20px;
+    }
+
+    @keyframes marquee {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* Products */
+    .products {
+      padding:80px 64px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+      gap:56px;
+    }
+
+    .product {
+      position:relative;
+    }
+
+    .product-media {
+      position:relative;
+      overflow:hidden;
+    }
+
+    .product-media img {
+      width:100%;
+      transition:opacity .4s ease, transform .4s ease;
+    }
+
+    .product-media img.hover {
+      position:absolute;
+      top:0;
+      left:0;
+      opacity:0;
+    }
+
+    .product:hover img.hover { opacity:1; }
+    .product:hover img.main { opacity:0; }
+
+    .product h3 {
+      font-size:15px;
+      font-weight:500;
+      margin-top:14px;
+    }
+
+    .product p {
+      font-size:14px;
+      color:#666;
+      margin-top:4px;
+    }
+
+    .badge {
+      position:absolute;
+      top:12px;
+      left:12px;
+      background:#000;
+      color:#fff;
+      font-size:11px;
+      padding:6px 10px;
+      letter-spacing:1px;
+      text-transform:uppercase;
+      z-index:2;
+    }
+
+    /* About */
+    .about {
+      padding:120px 64px;
+      max-width:1000px;
+    }
+
+    .about h2 {
+      font-size:52px;
+      font-weight:800;
+      margin-bottom:24px;
+    }
+
+    .about p {
+      font-size:22px;
+      line-height:1.6;
+      max-width:820px;
+    }
+
+    /* Footer */
+    footer {
+      border-top:1px solid #eee;
+      padding:48px 64px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      font-size:13px;
+    }
+
+    footer nav a {
+      margin-right:24px;
+      color:#555;
+    }
+
+    /* Mobile */
+    @media (max-width:768px) {
+      header { padding:20px; }
+      .products, .about { padding:60px 20px; }
+      footer { flex-direction:column; gap:20px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="announcement">
+    рождєниє Drop - <span id="countdown">05 : 06 : 50 : 07</span>
+  </div>
+
+  <header>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#all">All Products</a>
+      <a href="contact">Contact</a>
+    </nav>
+    <a href="2index">
+    <img src="https://exeptstudios.com/cdn/shop/files/wbeloog_809c1ec2-8894-4844-9262-00490bce8c37.png?v=1752952569&width=352">
+    </a>
+  </header>
+
+  <section class="hero"></section>
+
+  <!-- Improved Divider -->
+  <div class="divider-container">
+    <div class="divider">
+      <div class="divider-track">
+        <!-- First set (duplicated for seamless loop) -->
+        <div class="divider-item">cartiez</div>
+        <div class="divider-item">cartiez</div>
+        <div class="divider-item">cartiez</div>
+        <div class="divider-item">cartiez</div>
+        <div class="divider-item">cartiez</div>
+        <div class="divider-item">cartiez</div>
+        <div class="divider-item">cartiez</div>
+        <div class="divider-item">cartiez</div>
+        <!-- Second set (duplicate for seamless loop) -->
+        <div class="divider-item">cartiez</div>
+        <div class="divider-item">cartiez</div>
+        <div class="divider-item">cartiez</div>
+        <div class="divider-item">cartiez</div>
+        <div class="divider-item">cartiez</div>
+        <div class="divider-item">cartiez</div>
+        <div class="divider-item">cartiez</div>
+        <div class="divider-item">cartiez</div>
+      </div>
+      <div class="divider-track">
+        <div class="divider-item">cartiez</div>
+        <div class="divider-item">cartiez</div>
+        <div class="divider-item">cartiez</div>
+        <div class="divider-item">cartiez</div>
+        <div class="divider-item">cartiez</div>
+        <div class="divider-item">cartiez</div>
+        <div class="divider-item">cartiez</div>
+        <div class="divider-item">cartiez</div>
+        <div class="divider-item">cartiez</div>
+        <div class="divider-item">cartiez</div>
+        <div class="divider-item">cartiez</div>
+        <div class="divider-item">cartiez</div>
+        <div class="divider-item">cartiez</div>
+        <div class="divider-item">cartiez</div>
+        <div class="divider-item">cartiez</div>
+        <div class="divider-item">cartiez</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="all" class="products">
+
+    <a href="product-page.html">
+    <div class="product">
+      <div class="product-media">
+        <img class="main" src="https://exeptstudios.com/cdn/shop/files/heather_grey_1st.png?v=1736824200&width=1920">
+        <img class="hover" src="https://exeptstudios.com/cdn/shop/files/heather_grey_3rd.png?v=1736824200&width=1920">
+      </div>
+      <h3>E-Hoodie "Heather Grey"</h3>
+      <p>$70.00 USD</p>
+    </div>
+    </a>
+
+    <div class="product">
+      <span class="badge">Sold Out</span>
+      <div class="product-media">
+        <img class="main" src="https://exeptstudios.com/cdn/shop/files/ezip_coffee_4.png?v=1760401927&width=1920">
+        <img class="hover" src="https://exeptstudios.com/cdn/shop/files/ezip_coffee_2.png?v=1760401927&width=1920">
+      </div>
+      <h3>E-Zip "Coffee"</h3>
+      <p>Sold Out</p>
+    </div>
+
+    <div class="product">
+      <span class="badge">Sold Out</span>
+      <div class="product-media">
+        <img class="main" src="https://exeptstudios.com/cdn/shop/files/ezip_navy1.png?v=1760402991&width=1920">
+        <img class="hover" src="https://exeptstudios.com/cdn/shop/files/ezip_navy2.png?v=1760402991&width=1920">
+      </div>
+      <h3>E-Zip "Navy"</h3>
+      <p>Sold Out</p>
+    </div>
+
+  </section>
+
+  <section class="about">
+    <h2>cartiez?</h2>
+    <p style="font-weight: bold;">
+      Lasted for so long,<br> can’t die now.
+    </p>
+  </section>
+
+  <footer>
+    <nav>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+    <p>© 2025 Cartiez Project</p>
+  </footer>
+
+  <script>
+    // Working Countdown Timer
+    function updateCountdown() {
+      // Set New Year 2026 date
+      const newYear2026 = new Date('February 23, 2026 00:00:00').getTime();
+      const now = new Date().getTime();
+      const timeLeft = newYear2026 - now;
+      
+      // Calculate days, hours, minutes, seconds
+      const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+      
+      // Format with leading zeros
+      const format = (num) => num.toString().padStart(2, '0');
+      
+      // Update the countdown display
+      const countdownElement = document.getElementById('countdown');
+      if (countdownElement) {
+        if (timeLeft > 0) {
+          countdownElement.textContent = 
+            `${format(days)} : ${format(hours)} : ${format(minutes)} : ${format(seconds)}`;
+        } else {
+          countdownElement.textContent = '00 : 00 : 00 : 00';
+        }
+      }
+    }
+    
+    // Initialize countdown and update every second
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+    
+    // Divider improvement - ensure seamless animation
+    document.addEventListener('DOMContentLoaded', function() {
+      const dividerTrack = document.querySelector('.divider-track');
+      if (dividerTrack) {
+        // Ensure animation runs smoothly
+        dividerTrack.style.animationPlayState = 'running';
+      }
+    });
+  </script>
+
+</body>
+</html>
