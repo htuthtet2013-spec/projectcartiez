@@ -1,386 +1,617 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Store Owner? | Countdown</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        body {
-            background-color: #0a0a0a;
-            color: #ffffff;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            background-image: radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.1) 0%, transparent 50%),
-                              radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.1) 0%, transparent 50%);
-        }
-        
-        .container {
-            max-width: 800px;
-            width: 100%;
-            text-align: center;
-        }
-        
-        .header {
-            margin-bottom: 40px;
-        }
-        
-        h1 {
-            font-size: 3.5rem;
-            margin-bottom: 10px;
-            letter-spacing: 2px;
-            color: #ffffff;
-            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
-        }
-        
-        .subtitle {
-            font-size: 1.2rem;
-            color: #aaa;
-            margin-bottom: 30px;
-        }
-        
-        .password-section {
-            background-color: rgba(20, 20, 30, 0.8);
-            border-radius: 15px;
-            padding: 30px;
-            margin-bottom: 40px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        
-        .password-input-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 20px;
-        }
-        
-        .password-input {
-            width: 100%;
-            max-width: 400px;
-            padding: 15px 20px;
-            border: 2px solid #444;
-            border-radius: 10px;
-            background-color: rgba(10, 10, 15, 0.8);
-            color: white;
-            font-size: 1.2rem;
-            text-align: center;
-            outline: none;
-            transition: all 0.3s;
-        }
-        
-        .password-input:focus {
-            border-color: #6c63ff;
-            box-shadow: 0 0 15px rgba(108, 99, 255, 0.5);
-        }
-        
-        .submit-btn {
-            padding: 15px 40px;
-            background: linear-gradient(135deg, #6c63ff, #9a94ff);
-            border: none;
-            border-radius: 10px;
-            color: white;
-            font-size: 1.2rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            box-shadow: 0 5px 15px rgba(108, 99, 255, 0.4);
-        }
-        
-        .submit-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(108, 99, 255, 0.6);
-        }
-        
-        .submit-btn:active {
-            transform: translateY(0);
-        }
-        
-        .countdown-section {
-            display: none;
-            background-color: rgba(20, 20, 30, 0.8);
-            border-radius: 15px;
-            padding: 40px 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        
-        .countdown-container {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 30px;
-            margin-top: 20px;
-        }
-        
-        .countdown-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-width: 150px;
-        }
-        
-        .countdown-value {
-            font-size: 5rem;
-            font-weight: 700;
-            background: linear-gradient(135deg, #6c63ff, #ff6b9d);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-            line-height: 1;
-        }
-        
-        .countdown-label {
-            font-size: 1.2rem;
-            color: #aaa;
-            margin-top: 10px;
-            letter-spacing: 1px;
-        }
-        
-        .message {
-            font-size: 1.5rem;
-            margin-top: 30px;
-            color: #ddd;
-            line-height: 1.5;
-        }
-        
-        .error-message {
-            color: #ff6b6b;
-            margin-top: 15px;
-            font-size: 1rem;
-            min-height: 24px;
-        }
-        
-        .footer {
-            margin-top: 40px;
-            color: #666;
-            font-size: 0.9rem;
-        }
-        
-        .footer a {
-            color: #9a94ff;
-            text-decoration: none;
-        }
-        
-        .footer a:hover {
-            text-decoration: underline;
-        }
-        
-        .store-icon {
-            font-size: 4rem;
-            margin-bottom: 20px;
-            color: #6c63ff;
-        }
-        
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 2.5rem;
-            }
-            
-            .countdown-value {
-                font-size: 3.5rem;
-            }
-            
-            .countdown-item {
-                min-width: 120px;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            h1 {
-                font-size: 2rem;
-            }
-            
-            .password-section, .countdown-section {
-                padding: 20px;
-            }
-            
-            .countdown-value {
-                font-size: 2.8rem;
-            }
-            
-            .countdown-item {
-                min-width: 100px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Exept Studios — look‑alike</title>
+  <!-- Google Fonts: Inter + Archivo (exact match) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #ffffff;
+      color: #000000;
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+    :root {
+      --max-site-width: 1820px;
+      --space-3: 2.5rem;
+      --space-4: 5rem;
+    }
+    .font-heading {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .container {
+      max-width: var(--max-site-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    @media (min-width: 990px) {
+      .container { padding: 0 40px; }
+    }
+
+    /* ---------- HEADER (absolute, transparent) ---------- */
+    .site-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 30;
+      padding: 1rem 1.25rem;
+      background: transparent;
+      color: white;
+    }
+    @media (min-width: 768px) {
+      .site-header { padding: 1rem 2.5rem; }
+    }
+    .header-inner {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 1rem;
+    }
+    .nav-menu {
+      display: none;
+      gap: 1.8rem;
+    }
+    .nav-menu a {
+      color: white;
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+    }
+    .logo img {
+      max-width: 48px;
+      height: auto;
+      display: block;
+    }
+    .header-icons {
+      display: flex;
+      justify-content: flex-end;
+      gap: 1.2rem;
+    }
+    .header-icons a {
+      color: white;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    @media (min-width: 990px) {
+      .nav-menu { display: flex; }
+    }
+
+    /* ---------- COUNTDOWN BAR (exact style) ---------- */
+    .countdown-bar {
+      background: #000000;
+      padding: 10px 20px;
+      position: relative;
+      z-index: 20;
+    }
+    .countdown-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .countdown-title {
+      color: #fff;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .countdown-timer {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .timer-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 48px;
+    }
+    .timer-number {
+      font-size: 26px;
+      font-weight: 800;
+      color: white;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-label {
+      font-size: 10px;
+      color: white;
+      text-transform: lowercase;
+      opacity: 0.9;
+    }
+    .countdown-btn {
+      background: white;
+      color: #333;
+      padding: 9px 18px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+    @media (max-width: 749px) {
+      .countdown-title { font-size: 25.5px; }
+      .timer-number { font-size: 19.5px; }
+      .timer-unit { min-width: 38px; }
+      .countdown-btn { padding: 7px 14px; font-size: 11.7px; }
+    }
+
+    /* ---------- HERO (camo) ---------- */
+    .hero {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+    }
+    @media (min-width: 990px) {
+      .hero { aspect-ratio: 16 / 9; }
+    }
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ---------- SCROLLING MARQUEE ---------- */
+    .scrolling-items {
+      background: #fff;
+      color: #000;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 0.75rem 0;
+      border-top: 1px solid #e5e5e5;
+      border-bottom: 1px solid #e5e5e5;
+      font-family: 'Archivo', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+    .scrolling-content {
+      display: inline-block;
+      animation: scrollText 19s linear infinite;
+      padding-right: 2rem;
+    }
+    .scrolling-content span {
+      display: inline-block;
+      padding-right: 1rem;
+    }
+    @keyframes scrollText {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @media (max-width: 749px) {
+      .scrolling-items { font-size: 1.2rem; }
+    }
+
+    /* ---------- SECTION LAYOUT ---------- */
+    .section {
+      padding: var(--space-3) 0;
+    }
+    @media (min-width: 990px) {
+      .section { padding: var(--space-4) 0; }
+    }
+    .collection-header {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    @media (min-width: 990px) {
+      .collection-header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+    }
+    .collection-title h2 {
+      font-size: 2rem;
+      font-family: 'Archivo', sans-serif;
+      font-weight: 700;
+    }
+    .collection-desc {
+      font-size: 1rem;
+      color: #2c2c2c;
+      margin-top: 0.4rem;
+    }
+    .view-all {
+      color: #000;
+      text-decoration: underline;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    /* ---------- PRODUCT GRID (hover swap) ---------- */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 2rem 1.5rem;
+    }
+    @media (min-width: 640px) {
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 990px) {
+      .product-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .product-card {
+      position: relative;
+      text-decoration: none;
+      color: #000;
+      display: block;
+    }
+    .product-image {
+      position: relative;
+      overflow: hidden;
+      background: #f7f7f7;
+      aspect-ratio: 1 / 1;
+    }
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.25s ease;
+    }
+    .hover-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+    }
+    .product-card:hover .main-img { opacity: 0; }
+    .product-card:hover .hover-img { opacity: 1; }
+    .product-info {
+      margin-top: 0.8rem;
+    }
+    .product-title {
+      font-size: 1rem;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+    .product-price {
+      font-size: 0.9rem;
+      opacity: 0.8;
+      margin-top: 0.25rem;
+    }
+    .soldout-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: #000;
+      color: white;
+      padding: 0.25rem 0.7rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      z-index: 5;
+      border-radius: 2px;
+    }
+
+    /* ---------- RICH TEXT "exept?" ---------- */
+    .rich-text {
+      padding: 3rem 0;
+      text-align: left;
+    }
+    .rich-text h2 {
+      font-size: 2.2rem;
+      font-family: 'Archivo', sans-serif;
+      margin-bottom: 1rem;
+    }
+    .rich-text p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      line-height: 1.5;
+    }
+
+    /* ---------- FOOTER ---------- */
+    .footer {
+      background: #fff;
+      border-top: 1px solid #eaeaea;
+      padding: 2.5rem 0 2rem;
+    }
+    .footer-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+    @media (min-width: 768px) {
+      .footer-grid {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .footer-links a {
+      font-size: 0.85rem;
+      color: #000;
+      text-decoration: none;
+    }
+    .copyright {
+      font-size: 0.75rem;
+      color: #3a3a3a;
+    }
+    .payment-icons {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+    .payment-icons span {
+      font-size: 0.75rem;
+      background: #f2f2f2;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    /* ---------- CUSTOM SCROLLBAR (thumb image) ---------- */
+    .custom-scrollbar {
+      position: fixed;
+      right: 10px;
+      top: 0;
+      height: 100vh;
+      width: 40px;
+      z-index: 9999;
+      pointer-events: none;
+    }
+    .scroll-thumb {
+      position: absolute;
+      right: 0;
+      width: 160px;
+      height: 160px;
+      cursor: pointer;
+      transition: top 0.05s linear;
+      pointer-events: auto;
+    }
+    .scroll-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    @media (max-width: 749px) {
+      .custom-scrollbar { right: 0; width: 30px; }
+      .scroll-thumb { width: 120px; height: 120px; }
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <div class="store-icon">
-                <i class="fas fa-store"></i>
-            </div>
-            <h1>Store Owner?</h1>
-            <div class="subtitle">Access requires authentication</div>
-        </div>
-        
-        <div class="password-section" id="passwordSection">
-            <div class="password-input-container">
-                <input type="password" class="password-input" id="passwordInput" placeholder="Enter password to continue..." autocomplete="off">
-                <button class="submit-btn" id="submitBtn">
-                    <i class="fas fa-lock-open"></i> Access Countdown
-                </button>
-                <div class="error-message" id="errorMessage"></div>
-            </div>
-        </div>
-        
-        <div class="countdown-section" id="countdownSection">
-            <h2>COUNTDOWN TO LAUNCH</h2>
-            <div class="countdown-container">
-                <div class="countdown-item">
-                    <div class="countdown-value" id="days">0</div>
-                    <div class="countdown-label">DAYS</div>
-                </div>
-                <div class="countdown-item">
-                    <div class="countdown-value" id="hours">23</div>
-                    <div class="countdown-label">HOURS</div>
-                </div>
-                <div class="countdown-item">
-                    <div class="countdown-value" id="minutes">42</div>
-                    <div class="countdown-label">MINUTES</div>
-                </div>
-                <div class="countdown-item">
-                    <div class="countdown-value" id="seconds">25</div>
-                    <div class="countdown-label">SECONDS</div>
-                </div>
-            </div>
-            <div class="message" id="countdownMessage">
-                The store will be available soon. Stay tuned for updates!
-            </div>
-        </div>
-        
-        <div class="footer">
-            <p>© 2023 Store Owner? Countdown. Inspired by <a href="https://www.noreplacementsfound.club/password" target="_blank">noreplacementsfound.club</a></p>
-            <p>This is a demonstration website. Password: "access123"</p>
-        </div>
-    </div>
 
-    <script>
-        // Password configuration
-        const CORRECT_PASSWORD = "access123";
-        const passwordInput = document.getElementById('passwordInput');
-        const submitBtn = document.getElementById('submitBtn');
-        const errorMessage = document.getElementById('errorMessage');
-        const passwordSection = document.getElementById('passwordSection');
-        const countdownSection = document.getElementById('countdownSection');
-        
-        // Countdown elements
-        const daysElement = document.getElementById('days');
-        const hoursElement = document.getElementById('hours');
-        const minutesElement = document.getElementById('minutes');
-        const secondsElement = document.getElementById('seconds');
-        const countdownMessage = document.getElementById('countdownMessage');
-        
-        // Set target date for countdown (7 days from now)
-        const targetDate = new Date();
-        targetDate.setDate(targetDate.getDate() + 7);
-        targetDate.setHours(23, 42, 25, 0);
-        
-        // Password submission handler
-        submitBtn.addEventListener('click', checkPassword);
-        passwordInput.addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') {
-                checkPassword();
-            }
-        });
-        
-        function checkPassword() {
-            const enteredPassword = passwordInput.value.trim();
-            
-            if (enteredPassword === "") {
-                showError("Please enter a password");
-                return;
-            }
-            
-            if (enteredPassword === CORRECT_PASSWORD) {
-                // Correct password - show countdown
-                passwordSection.style.display = "none";
-                countdownSection.style.display = "block";
-                startCountdown();
-            } else {
-                // Incorrect password
-                showError("Incorrect password. Try again.");
-                // Shake animation for wrong password
-                passwordInput.style.animation = "none";
-                setTimeout(() => {
-                    passwordInput.style.animation = "shake 0.5s";
-                }, 10);
-            }
-        }
-        
-        function showError(message) {
-            errorMessage.textContent = message;
-            setTimeout(() => {
-                errorMessage.textContent = "";
-            }, 3000);
-        }
-        
-        // Countdown timer function
-        function startCountdown() {
-            function updateCountdown() {
-                const now = new Date().getTime();
-                const distance = targetDate.getTime() - now;
-                
-                // If countdown is over
-                if (distance < 0) {
-                    daysElement.textContent = "0";
-                    hoursElement.textContent = "0";
-                    minutesElement.textContent = "0";
-                    secondsElement.textContent = "0";
-                    countdownMessage.textContent = "The store is now available!";
-                    return;
-                }
-                
-                // Calculate time units
-                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-                
-                // Update display
-                daysElement.textContent = days.toString().padStart(2, '0');
-                hoursElement.textContent = hours.toString().padStart(2, '0');
-                minutesElement.textContent = minutes.toString().padStart(2, '0');
-                secondsElement.textContent = seconds.toString().padStart(2, '0');
-            }
-            
-            // Update immediately and then every second
-            updateCountdown();
-            setInterval(updateCountdown, 1000);
-        }
-        
-        // Add shake animation for wrong password
-        const styleSheet = document.createElement('style');
-        styleSheet.textContent = `
-            @keyframes shake {
-                0% { transform: translateX(0); }
-                25% { transform: translateX(-10px); }
-                50% { transform: translateX(10px); }
-                75% { transform: translateX(-10px); }
-                100% { transform: translateX(0); }
-            }
-        `;
-        document.head.appendChild(styleSheet);
-        
-        // Demo: Auto-fill password for demonstration after 3 seconds
-        setTimeout(() => {
-            if (!countdownSection.style.display || countdownSection.style.display === "none") {
-                passwordInput.value = CORRECT_PASSWORD;
-                passwordInput.placeholder = "Password auto-filled for demo";
-            }
-        }, 3000);
-    </script>
+<!-- custom scrollbar (exact same thumb image) -->
+<div class="custom-scrollbar" id="customScrollbar">
+  <div class="scroll-thumb" id="scrollThumb">
+    <img src="//exeptstudios.com/cdn/shop/files/ChatGPT_Image_Mar_4_2026_09_21_10_PM.png?v=1772685217&width=400" alt="scroll thumb">
+  </div>
+</div>
+
+<!-- HEADER (absolute, transparent) -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="nav-menu">
+      <a href="#">Home</a>
+      <a href="#">E-Accessories</a>
+      <a href="#">E-Hoodies</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="logo">
+      <img src="//exeptstudios.com/cdn/shop/files/wbeloog_809c1ec2-8894-4844-9262-00490bce8c37.png?v=1752952569&width=100" alt="Exept Studios">
+    </div>
+    <div class="header-icons">
+      <a href="#">Log in</a>
+      <a href="#">Search</a>
+      <a href="#">Cart (0)</a>
+    </div>
+  </div>
+</header>
+
+<!-- COUNTDOWN BAR (camo collection) -->
+<div class="countdown-bar">
+  <div class="countdown-container">
+    <div class="countdown-title">camo collection</div>
+    <div class="countdown-timer" id="timerDisplay">
+      <div class="timer-unit"><span class="timer-number" id="days">00</span><span class="timer-label">days</span></div>
+      <span class="timer-number" style="margin:0 2px">:</span>
+      <div class="timer-unit"><span class="timer-number" id="hours">00</span><span class="timer-label">hrs</span></div>
+      <span class="timer-number" style="margin:0 2px">:</span>
+      <div class="timer-unit"><span class="timer-number" id="minutes">00</span><span class="timer-label">min</span></div>
+      <span class="timer-number" style="margin:0 2px">:</span>
+      <div class="timer-unit"><span class="timer-number" id="seconds">00</span><span class="timer-label">sec</span></div>
+    </div>
+    <a href="#" class="countdown-btn">get 10% off + a text :)</a>
+  </div>
+</div>
+
+<!-- HERO IMAGE (camo) -->
+<div class="hero">
+  <img src="//exeptstudios.com/cdn/shop/files/webcamo.png?v=1775507061&width=2000" alt="Camo collection hero">
+</div>
+
+<!-- SCROLLING MARQUEE -->
+<div class="scrolling-items">
+  <div class="scrolling-content">
+    <span>❀ exept 𖧧</span> <span>❀ exept 𖧧</span> <span>❀ exept 𖧧</span> <span>❀ exept 𖧧</span> <span>❀ exept 𖧧</span> <span>❀ exept 𖧧</span> <span>❀ exept 𖧧</span> <span>❀ exept 𖧧</span>
+    <span>❀ exept 𖧧</span> <span>❀ exept 𖧧</span> <span>❀ exept 𖧧</span> <span>❀ exept 𖧧</span>
+  </div>
+</div>
+
+<!-- STAND-OUT COLLECTION -->
+<div class="container section">
+  <div class="collection-header">
+    <div>
+      <h2 class="font-heading">stand-out collection</h2>
+      <div class="collection-desc">stand out. be the exeption.</div>
+    </div>
+    <a href="#" class="view-all">View all →</a>
+  </div>
+  <div class="product-grid">
+    <a href="#" class="product-card"><div class="product-image"><img class="main-img" src="//exeptstudios.com/cdn/shop/files/webski4.png?v=1774585794&width=800" alt=""><img class="hover-img" src="//exeptstudios.com/cdn/shop/files/webski5.png?v=1774585794&width=800" alt=""></div><div class="product-info"><div class="product-title">"stand out" thermal (green)</div><div class="product-price">$35.00 USD</div></div></a>
+    <a href="#" class="product-card"><div class="product-image"><img class="main-img" src="//exeptstudios.com/cdn/shop/files/webski7.png?v=1774586203&width=800" alt=""><img class="hover-img" src="//exeptstudios.com/cdn/shop/files/webski8.png?v=1774586203&width=800" alt=""></div><div class="product-info"><div class="product-title">"stand out" ski mask (green)</div><div class="product-price">$20.00 USD</div></div></a>
+    <a href="#" class="product-card"><div class="product-image"><img class="main-img" src="//exeptstudios.com/cdn/shop/files/webski1_1.png?v=1774633274&width=800" alt=""><img class="hover-img" src="//exeptstudios.com/cdn/shop/files/webski2.png?v=1774633164&width=800" alt=""></div><div class="product-info"><div class="product-title">"stand out" thermal (orange)</div><div class="product-price">$35.00 USD</div></div></a>
+    <a href="#" class="product-card"><div class="product-image"><img class="main-img" src="//exeptstudios.com/cdn/shop/files/webski9.png?v=1774634460&width=800" alt=""><img class="hover-img" src="//exeptstudios.com/cdn/shop/files/webski10.png?v=1774586160&width=800" alt=""></div><div class="product-info"><div class="product-title">"stand out" ski mask (orange)</div><div class="product-price">$20.00 USD</div></div></a>
+  </div>
+</div>
+
+<!-- OAK COLLECTION -->
+<div class="container section">
+  <div class="collection-header">
+    <div><h2 class="font-heading">oak collection</h2><div class="collection-desc">inspired by an oak tree.</div></div>
+    <a href="#" class="view-all">View all →</a>
+  </div>
+  <div class="product-grid" style="grid-template-columns: repeat(2,1fr);">
+    <a href="#" class="product-card"><div class="product-image"><img class="main-img" src="//exeptstudios.com/cdn/shop/files/webg1.png?v=1773108265&width=800"><img class="hover-img" src="//exeptstudios.com/cdn/shop/files/webg_2.png?v=1773108390&width=800"></div><div class="product-info"><div class="product-title">"oak" jeans</div><div class="product-price">$50.00 USD</div></div></a>
+    <a href="#" class="product-card"><div class="product-image"><img class="main-img" src="//exeptstudios.com/cdn/shop/files/webg4.png?v=1773108709&width=800"><img class="hover-img" src="//exeptstudios.com/cdn/shop/files/webg6.png?v=1773108709&width=800"></div><div class="product-info"><div class="product-title">"oak" longsleeve tee</div><div class="product-price">$35.00 USD</div></div></a>
+  </div>
+</div>
+
+<!-- SUMMIT COLLECTION -->
+<div class="container section">
+  <div class="collection-header">
+    <div><h2 class="font-heading">summit collection</h2><div class="collection-desc">summit your personal mountain.</div></div>
+    <a href="#" class="view-all">View all →</a>
+  </div>
+  <div class="product-grid">
+    <a href="#" class="product-card"><div class="product-image"><img class="main-img" src="//exeptstudios.com/cdn/shop/files/brownpuffforweb4.png?v=1772071252&width=800"><img class="hover-img" src="//exeptstudios.com/cdn/shop/files/brownpuffforweb2.png?v=1772071252&width=800"></div><div class="product-info"><div class="product-title">"summit" reversible puffer (brown)</div><div class="product-price">$120.00 USD</div></div></a>
+    <a href="#" class="product-card"><div class="product-image"><img class="main-img" src="//exeptstudios.com/cdn/shop/files/brownhoodforweb.png?v=1772070542&width=800"><img class="hover-img" src="//exeptstudios.com/cdn/shop/files/brownhoodforweb2.png?v=1772070542&width=800"></div><div class="product-info"><div class="product-title">"mountain-top" hoodie (brown)</div><div class="product-price">$50.00 USD</div></div></a>
+    <a href="#" class="product-card"><div class="product-image"><img class="main-img" src="//exeptstudios.com/cdn/shop/files/greenpuffforweb.png?v=1772071764&width=800"><img class="hover-img" src="//exeptstudios.com/cdn/shop/files/greenpuffforweb1.png?v=1772071764&width=800"></div><div class="product-info"><div class="product-title">"summit" reversible puffer (green)</div><div class="product-price">$120.00 USD</div></div></a>
+    <a href="#" class="product-card"><div class="product-image"><img class="main-img" src="//exeptstudios.com/cdn/shop/files/greenhoodforweb.png?v=1772070183&width=800"><img class="hover-img" src="//exeptstudios.com/cdn/shop/files/greenhoodforweb2.png?v=1772070183&width=800"></div><div class="product-info"><div class="product-title">"mountain-top" hoodie (green)</div><div class="product-price">$50.00 USD</div></div></a>
+  </div>
+</div>
+
+<!-- OVER-GROWTH COLLECTION (with sold out) -->
+<div class="container section">
+  <div class="collection-header">
+    <div><h2 class="font-heading">over-growth collection</h2><div class="collection-desc">growth doesn't ask for permission -- it just happens.</div></div>
+    <a href="#" class="view-all">View all →</a>
+  </div>
+  <div class="product-grid" style="grid-template-columns: repeat(2,1fr);">
+    <a href="#" class="product-card"><div class="product-image"><img class="main-img" src="//exeptstudios.com/cdn/shop/files/ogjeansweb1.png?v=1770331431&width=800"><img class="hover-img" src="//exeptstudios.com/cdn/shop/files/ogjeansweb3.png?v=1770331431&width=800"></div><div class="product-info"><div class="product-title">"overgrowth" jeans</div><div class="product-price">$120.00 USD</div></div></a>
+    <a href="#" class="product-card"><div class="soldout-badge">Sold Out</div><div class="product-image"><img class="main-img" src="//exeptstudios.com/cdn/shop/files/oghoodieweb1.png?v=1770330562&width=800"><img class="hover-img" src="//exeptstudios.com/cdn/shop/files/oghoodieweb2.png?v=1770330562&width=800"></div><div class="product-info"><div class="product-title">"overgrowth" hoodie</div><div class="product-price" style="opacity:0.6;">Sold Out</div></div></a>
+  </div>
+</div>
+
+<!-- CONSTELLATION COLLECTION -->
+<div class="container section">
+  <div class="collection-header">
+    <div><h2 class="font-heading">constellation collection</h2><div class="collection-desc">shoot for the stars. never settle.</div></div>
+    <a href="#" class="view-all">View all →</a>
+  </div>
+  <div class="product-grid" style="grid-template-columns: repeat(3,1fr);">
+    <a href="#" class="product-card"><div class="soldout-badge">Sold Out</div><div class="product-image"><img class="main-img" src="//exeptstudios.com/cdn/shop/files/sshoodieweb.png?v=1768520165&width=800"><img class="hover-img" src="//exeptstudios.com/cdn/shop/files/sshoodieweb2.png?v=1768520165&width=800"></div><div class="product-info"><div class="product-title">"shooting star" hoodie</div><div class="product-price">Sold Out</div></div></a>
+    <a href="#" class="product-card"><div class="product-image"><img class="main-img" src="//exeptstudios.com/cdn/shop/files/ssworkweb.png?v=1768520711&width=800"><img class="hover-img" src="//exeptstudios.com/cdn/shop/files/ssworkweb2.png?v=1768520711&width=800"></div><div class="product-info"><div class="product-title">"constellation" work jacket</div><div class="product-price">$120.00 USD</div></div></a>
+    <a href="#" class="product-card"><div class="soldout-badge">Sold Out</div><div class="product-image"><img class="main-img" src="//exeptstudios.com/cdn/shop/files/ss_hat_web.png?v=1768522255&width=800"><img class="hover-img" src="//exeptstudios.com/cdn/shop/files/ss_hat_web_2.png?v=1768522255&width=800"></div><div class="product-info"><div class="product-title">"orbit" hat</div><div class="product-price">Sold Out</div></div></a>
+  </div>
+</div>
+
+<!-- NEW YEAR COLLECTION -->
+<div class="container section">
+  <div class="collection-header">
+    <div><h2 class="font-heading">new year collection</h2><div class="collection-desc">Let go of the past. Focus on the present.</div></div>
+    <a href="#" class="view-all">View all →</a>
+  </div>
+  <div class="product-grid" style="grid-template-columns: repeat(3,1fr);">
+    <a href="#" class="product-card"><div class="soldout-badge">Sold Out</div><div class="product-image"><img class="main-img" src="//exeptstudios.com/cdn/shop/files/websitehoodie1.png?v=1766960733&width=800"><img class="hover-img" src="//exeptstudios.com/cdn/shop/files/websitehoodie2.png?v=1766960733&width=800"></div><div class="product-info"><div class="product-title">"let it go" hoodie</div><div class="product-price">Sold Out</div></div></a>
+    <a href="#" class="product-card"><div class="soldout-badge">Sold Out</div><div class="product-image"><img class="main-img" src="//exeptstudios.com/cdn/shop/files/websitecords.png?v=1766959859&width=800"><img class="hover-img" src="//exeptstudios.com/cdn/shop/files/website_cords_2.png?v=1766960011&width=800"></div><div class="product-info"><div class="product-title">"blend in" corduroy pants</div><div class="product-price">Sold Out</div></div></a>
+    <a href="#" class="product-card"><div class="soldout-badge">Sold Out</div><div class="product-image"><img class="main-img" src="//exeptstudios.com/cdn/shop/files/thermalwebiste1.png?v=1766960898&width=800"><img class="hover-img" src="//exeptstudios.com/cdn/shop/files/thermalwebiste2.png?v=1766960898&width=800"></div><div class="product-info"><div class="product-title">"Life's A Blur" Thermal</div><div class="product-price">Sold Out</div></div></a>
+  </div>
+</div>
+
+<!-- E-HOODIES + E-ZIPS -->
+<div class="container section">
+  <div class="collection-header">
+    <div><h2 class="font-heading">E-Hoodies + E-Zips</h2><div class="collection-desc">Our comfortable, durable, and nature-inspired hoodies.</div></div>
+    <a href="#" class="view-all">View all →</a>
+  </div>
+  <div class="product-grid">
+    <a href="#" class="product-card"><div class="product-image"><img class="main-img" src="//exeptstudios.com/cdn/shop/files/heather_grey_1st.png?v=1736824200&width=800"><img class="hover-img" src="//exeptstudios.com/cdn/shop/files/heather_grey_3rd.png?v=1736824200&width=800"></div><div class="product-info"><div class="product-title">E-Hoodie "Heather-Grey"</div><div class="product-price">$70.00 USD</div></div></a>
+    <a href="#" class="product-card"><div class="product-image"><img class="main-img" src="//exeptstudios.com/cdn/shop/files/ezip_hg.png?v=1760401003&width=800"><img class="hover-img" src="//exeptstudios.com/cdn/shop/files/ezip_hg_2.png?v=1760401003&width=800"></div><div class="product-info"><div class="product-title">E-Zip "Heather-Grey"</div><div class="product-price">$75.00 USD</div></div></a>
+    <a href="#" class="product-card"><div class="soldout-badge">Sold Out</div><div class="product-image"><img class="main-img" src="//exeptstudios.com/cdn/shop/files/BROWN1st.png?v=1736827799&width=800"><img class="hover-img" src="//exeptstudios.com/cdn/shop/files/BROWN2ND.png?v=1736827799&width=800"></div><div class="product-info"><div class="product-title">E-Hoodie "Coffee"</div><div class="product-price">Sold Out</div></div></a>
+    <a href="#" class="product-card"><div class="soldout-badge">Sold Out</div><div class="product-image"><img class="main-img" src="//exeptstudios.com/cdn/shop/files/ezip_coffee_4.png?v=1760401927&width=800"><img class="hover-img" src="//exeptstudios.com/cdn/shop/files/ezip_coffee_2.png?v=1760401927&width=800"></div><div class="product-info"><div class="product-title">E-Zip "Coffee"</div><div class="product-price">Sold Out</div></div></a>
+  </div>
+</div>
+
+<!-- RICH TEXT "exept?" -->
+<div class="container rich-text">
+  <h2 class="font-heading">exept?</h2>
+  <p>Exept's goal is to blend the beauty of nature with the creativity of fashion, creating pieces that inspire reflection and connection with the outdoors.</p>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-links">
+        <a href="#">Search</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Shipping Policy</a>
+      </div>
+      <div class="copyright">
+        © 2026 <a href="#" style="color:black; text-decoration:none;">Exept Studios</a> · <a target="_blank" rel="nofollow" href="#">Powered by Shopify</a>
+      </div>
+      <div class="payment-icons">
+        <span>Visa</span> <span>Mastercard</span> <span>PayPal</span> <span>Shop Pay</span> <span>Amex</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- COUNTDOWN TIMER SCRIPT (April 10, 2026) -->
+<script>
+  (function() {
+    const endDate = new Date(2026, 3, 10, 12, 0, 0);
+    function update() {
+      const diff = endDate - new Date();
+      if (diff <= 0) {
+        document.getElementById('days').innerText = '00'; document.getElementById('hours').innerText = '00';
+        document.getElementById('minutes').innerText = '00'; document.getElementById('seconds').innerText = '00';
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('days').innerText = String(d).padStart(2,'0');
+      document.getElementById('hours').innerText = String(h).padStart(2,'0');
+      document.getElementById('minutes').innerText = String(m).padStart(2,'0');
+      document.getElementById('seconds').innerText = String(s).padStart(2,'0');
+    }
+    update(); setInterval(update, 1000);
+  })();
+</script>
+
+<!-- CUSTOM SCROLLBAR THUMB TRACKING (smooth scroll-follow) -->
+<script>
+  (function() {
+    const thumb = document.getElementById('scrollThumb');
+    const trackHeight = window.innerHeight;
+    const thumbHeight = 160;
+    const paddingTop = 130, paddingBottom = 100;
+    function updateThumb() {
+      const scrollPercent = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
+      const maxTop = trackHeight - thumbHeight - paddingTop - paddingBottom;
+      let top = paddingTop + (scrollPercent * maxTop);
+      top = Math.min(paddingTop + maxTop, Math.max(paddingTop, top));
+      thumb.style.top = top + 'px';
+    }
+    window.addEventListener('scroll', updateThumb);
+    window.addEventListener('resize', () => { updateThumb(); });
+    updateThumb();
+  })();
+</script>
 </body>
 </html>

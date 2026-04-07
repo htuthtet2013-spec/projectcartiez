@@ -2,34 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Project Cartiez</title>
-  <meta name="description" content="Lasted For So Long, Can't Die Now. Raw. Unfiltered. Designer streetwear from Myanmar.">
-  <meta name="title" content="Project Cartiez">
-  <meta name="keywords" content="Project Cartiez, Cartiez clothing, Project Cartiez Myanmar, streetwear Myanmar, Cartiez brand, Cartiez shop, designer streetwear">
-  <meta name="author" content="Project Cartiez">
   <link rel="icon" type="image/png" href="9c2a929d0220d4029745e0a7aa361efc~tplv-tiktokx-cropcenter_1080_1080.png">
-  
-  <!-- Primary Fonts: heavy grotesk + modern sans -->
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
-  <!-- Open Graph / Social -->
-  <meta property="og:title" content="Project Cartiez">
-  <meta property="og:description" content="Lasted For So Long, Can't Die Now. — Designer streetwear">
-  <meta property="og:image" content="https://projectcartiez.gt.tc/9c2a929d0220d4029745e0a7aa361efc~tplv-tiktokx-cropcenter_1080_1080.png">
-  <meta property="og:url" content="https://projectcartiez.gt.tc">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Project Cartiez">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Project Cartiez">
-  <meta name="twitter:description" content="Lasted For So Long, Can't Die Now.">
-  <meta name="twitter:image" content="https://projectcartiez.gt.tc/9c2a929d0220d4029745e0a7aa361efc~tplv-tiktokx-cropcenter_1080_1080.png">
-  <meta name="theme-color" content="#000000">
-  <link rel="canonical" href="https://projectcartiez.gt.tc">
-  
   <style>
+    /* RESET & BASE */
     * {
       margin: 0;
       padding: 0;
@@ -37,540 +14,122 @@
     }
 
     body {
-      background: #030303;
-      font-family: 'Space Grotesk', sans-serif;
-      overflow-x: hidden;
-      color: #EAEAEA;
-      min-height: 100vh;
-      cursor: default;
-    }
-
-    /* dynamic grain / noise overlay (designer raw texture) */
-    .noise-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 5;
-      opacity: 0.22;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.5'/%3E%3C/svg%3E");
-      background-repeat: repeat;
-      background-size: 180px;
-      mix-blend-mode: overlay;
-    }
-
-    /* animated gradient background (deep industrial vibe) */
-    .bg-dynamic {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: radial-gradient(circle at 30% 10%, #1a0b0b 0%, #030101 70%, #000000 100%);
-      z-index: 0;
-    }
-
-    .bg-dynamic::after {
-      content: '';
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      background: repeating-linear-gradient(45deg, rgba(232, 17, 24, 0.02) 0px, rgba(232, 17, 24, 0.02) 2px, transparent 2px, transparent 8px);
-      pointer-events: none;
-    }
-
-    /* main content layer */
-    .hero {
-      position: relative;
-      z-index: 10;
+      font-family: 'Helvetica', 'Arial', sans-serif;
+      background-color: #ffffff;
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
+      position: relative;
+    }
+
+    /* full‑screen background image (white texture as in original) */
+    .bg-white-texture {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+      background-color: #fff;
+    }
+
+    /* main container – exactly like the original .enterhometest */
+    .enterhometest {
+      text-align: center;
+      width: 100%;
       padding: 2rem;
     }
 
-    .container {
-      max-width: 1400px;
-      width: 100%;
-      margin: 0 auto;
+    /* logo row + column (mirrors .testrow2 / .testcolumn2) */
+    .logo-row {
       display: flex;
-      flex-direction: column;
-      align-items: center;
       justify-content: center;
-      text-align: center;
+      align-items: center;
+      margin-bottom: 2rem;
     }
 
-    /* brutalist / sharp frame */
-    .brand-core {
-      position: relative;
-      backdrop-filter: blur(2px);
+    .logo-link {
+      display: inline-block;
+      text-decoration: none;
     }
 
-    /* logo treatment — bold, with tension */
-    .logo-wrapper {
-      margin-bottom: 2.5rem;
-      position: relative;
-      transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
-    }
-
-    .logo-wrapper:hover {
-      transform: scale(1.02);
-    }
-
-    .main-logo {
-      max-width: 280px;
-      width: 100%;
+    .logo-image {
+      width: 190px;
       height: auto;
-      filter: drop-shadow(0 0 12px rgba(232, 17, 24, 0.25)) brightness(1.02);
-      transition: all 0.5s ease;
+      display: block;
     }
 
-    /* typography — heavy, assertive, designer edge */
-    .statement-block {
-      margin: 1rem 0 2rem;
-      position: relative;
-    }
-
-    .line-primary {
-      font-family: 'Syne', 'Space Grotesk', sans-serif;
-      font-weight: 800;
-      font-size: clamp(2.2rem, 8vw, 5rem);
-      letter-spacing: -0.02em;
-      text-transform: uppercase;
-      color: #FFFFFF;
-      line-height: 1.1;
-      text-shadow: 0 2px 5px rgba(0,0,0,0.3);
-      animation: fadeUp 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
-      opacity: 0;
-      transform: translateY(20px);
-    }
-
-    .line-secondary {
-      font-family: 'Syne', 'Space Grotesk', sans-serif;
-      font-weight: 800;
-      font-size: clamp(2.4rem, 9vw, 5.8rem);
-      letter-spacing: -0.02em;
-      text-transform: uppercase;
-      background: linear-gradient(135deg, #E81118 0%, #ff4d4d 80%);
-      background-clip: text;
-      -webkit-background-clip: text;
-      color: transparent;
-      line-height: 1;
-      margin-top: 0.2rem;
-      animation: fadeUp 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1) 0.15s forwards;
-      opacity: 0;
-      transform: translateY(20px);
-    }
-
-    /* red underline separator (architectural detail) */
-    .divider {
-      width: 80px;
-      height: 2px;
-      background: #E81118;
-      margin: 1.8rem auto 2rem;
-      animation: scaleX 0.7s ease-out 0.35s forwards;
-      transform: scaleX(0);
-      transform-origin: center;
-    }
-
-    /* designer CTA — minimal but powerful */
-    .enter-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      background: transparent;
-      border: 1.5px solid rgba(232, 17, 24, 0.65);
-      padding: 0.9rem 2.2rem;
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 500;
-      font-size: 1rem;
-      text-transform: uppercase;
-      letter-spacing: 0.25em;
-      color: #fff;
-      text-decoration: none;
-      transition: all 0.35s ease;
-      backdrop-filter: blur(6px);
-      position: relative;
-      overflow: hidden;
-      z-index: 2;
-      cursor: pointer;
-      margin-top: 0.8rem;
-      animation: fadeUp 0.7s 0.5s forwards;
-      opacity: 0;
-      transform: translateY(20px);
-    }
-
-    .enter-link i {
-      font-size: 1.1rem;
-      transition: transform 0.3s ease;
-      color: #E81118;
-    }
-
-    .enter-link span {
-      position: relative;
-      z-index: 2;
-    }
-
-    .enter-link::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: #E81118;
-      transition: left 0.4s cubic-bezier(0.2, 1, 0.3, 1);
-      z-index: 0;
-    }
-
-    .enter-link:hover {
-      border-color: #E81118;
-      letter-spacing: 0.3em;
-      padding-right: 2.4rem;
-      gap: 1.2rem;
-    }
-
-    .enter-link:hover::before {
-      left: 0;
-    }
-
-    .enter-link:hover i {
-      transform: translateX(6px);
-      color: white;
-    }
-
-    /* social & meta footer — raw, understated */
-    .footer-meta {
-      margin-top: 4rem;
+    /* enter button row (mirrors .testrow / .testcolumn) */
+    .enter-row {
       display: flex;
-      flex-wrap: wrap;
       justify-content: center;
-      gap: 2rem;
-      font-size: 0.7rem;
-      font-weight: 400;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: #7a7a7a;
-      border-top: 0.5px solid rgba(255,255,255,0.08);
-      padding-top: 2rem;
-      width: 100%;
-      animation: fadeUp 0.6s 0.6s forwards;
-      opacity: 0;
-    }
-
-    .footer-meta a {
-      color: #a0a0a0;
-      text-decoration: none;
-      transition: color 0.2s ease;
-      display: inline-flex;
       align-items: center;
-      gap: 8px;
+      margin-top: 1rem;
     }
 
-    .footer-meta a i {
-      font-size: 0.85rem;
-      color: #E81118;
+    .enter-link {
+      text-decoration: none;
+      display: inline-block;
     }
 
-    .footer-meta a:hover {
-      color: #E81118;
+    .enter-text {
+      font-size: 25px;
+      color: #000000;
+      font-weight: normal;
+      letter-spacing: 0.06rem;
+      transition: opacity 0.2s ease;
     }
 
-    .footer-left {
-      display: flex;
-      gap: 1.8rem;
+    .enter-link:hover .enter-text {
+      opacity: 0.7;
     }
 
-    /* custom cursor effect (designer signature) */
-    .cursor-follower {
-      position: fixed;
-      width: 32px;
-      height: 32px;
-      border: 1.5px solid rgba(232, 17, 24, 0.7);
-      border-radius: 50%;
-      pointer-events: none;
-      transform: translate(-50%, -50%);
-      transition: width 0.2s, height 0.2s, background 0.2s;
-      z-index: 9999;
-      backdrop-filter: invert(0.1);
-      mix-blend-mode: difference;
-      transition: 0.08s linear;
+    /* optional subtle animation (like original animate-in class) */
+    .animate-in {
+      animation: fadeInUp 0.6s ease-out;
     }
 
-    /* animations */
-    @keyframes fadeUp {
-      0% { opacity: 0; transform: translateY(24px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes scaleX {
-      0% { transform: scaleX(0); opacity: 0; }
-      100% { transform: scaleX(1); opacity: 1; }
-    }
-
-    @keyframes subtleGlow {
-      0% { text-shadow: 0 0 0px rgba(232,17,24,0); }
-      50% { text-shadow: 0 0 6px rgba(232,17,24,0.4); }
-      100% { text-shadow: 0 0 0px rgba(232,17,24,0); }
-    }
-
-    /* responsive refinement */
-    @media (max-width: 768px) {
-      .hero {
-        padding: 1.5rem;
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
       }
-      .main-logo {
-        max-width: 200px;
-      }
-      .enter-link {
-        padding: 0.7rem 1.8rem;
-        font-size: 0.8rem;
-        letter-spacing: 0.2em;
-      }
-      .footer-meta {
-        flex-direction: column;
-        gap: 0.8rem;
-        text-align: center;
-      }
-      .footer-left {
-        justify-content: center;
-        flex-wrap: wrap;
-      }
-      .cursor-follower {
-        display: none;
+      to {
+        opacity: 1;
+        transform: translateY(0);
       }
     }
 
-    @media (max-width: 480px) {
-      .line-primary, .line-secondary {
-        letter-spacing: -0.01em;
-      }
-      .divider {
-        width: 60px;
-      }
-    }
-
-    /* optional glitch accent on hover logo */
-    .glitch-trigger:hover {
-      animation: glitch 0.3s infinite;
-    }
-
-    /* background floating accent lines (industrial) */
-    .bg-lines {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
+    html, body {
       height: 100%;
-      pointer-events: none;
-      z-index: 1;
-      opacity: 0.2;
     }
-    .bg-lines div {
-      position: absolute;
-      background: rgba(232, 17, 24, 0.2);
-      width: 1px;
-      height: 100%;
-      top: 0;
-      left: 10%;
-    }
-    .bg-lines div:nth-child(1) { left: 15%; width: 0.8px; background: #E81118; opacity: 0.3; }
-    .bg-lines div:nth-child(2) { left: 45%; width: 1px; background: #E81118; opacity: 0.2; height: 80%; top: 10%;}
-    .bg-lines div:nth-child(3) { left: 75%; width: 0.5px; background: #E81118; opacity: 0.4; height: 70%; top: 15%;}
-    .bg-lines div:nth-child(4) { left: 88%; width: 1px; background: #E81118; opacity: 0.2; height: 60%; top: 20%;}
-    .bg-lines div:nth-child(5) { left: 5%; width: 1px; background: #fff; opacity: 0.15; height: 90%; top: 5%;}
   </style>
 </head>
-<body>
+<body class="animate-in">
 
-<div class="bg-dynamic"></div>
-<div class="noise-overlay"></div>
-<div class="bg-lines">
-  <div></div><div></div><div></div><div></div><div></div>
-</div>
+  <!-- background image: same as original white.png (light texture) -->
+  <img class="bg-white-texture" src="//sixshooter.store/cdn/shop/files/white.png?v=1677786075" alt="background texture" />
 
-<!-- custom cursor (designer element) -->
-<div class="cursor-follower" id="cursor"></div>
-
-<div class="hero">
-  <div class="container">
-    <div class="brand-core">
-
-      <!-- statement with brutal typography -->
-      <div class="statement-block">
-        <div class="line-primary">LASTED FOR SO LONG</div>
-        <div class="line-secondary">CAN'T DIE NOW</div>
+  <div class="enterhometest">
+    <div class="logo-row">
+      <div class="logo-column">
+        <a href="home" class="logo-link">
+          <img src="9c2a929d0220d4029745e0a7aa361efc~tplv-tiktokx-cropcenter_1080_1080.png" 
+               alt="Project Cartiez logo" 
+               class="logo-image" />
+        </a>
       </div>
-      
-      <div class="divider"></div>
+    </div>
 
-      <!-- enter interaction: designer door -->
-      <a href="home" class="enter-link" id="enterBtn">
-        <span>ENTER</span>
-      </a>
+    <div class="enter-row">
+      <div class="enter-column">
+        <a href="home" class="enter-link">
+          <p class="enter-text">[ENTER]</p>
+        </a>
+      </div>
     </div>
   </div>
-</div>
-
-<script>
-      {
-      // interactive hover effect on buttons/links
-      const interactiveElements = document.querySelectorAll('.enter-link, .social-links a, .logo-wrapper');
-      interactiveElements.forEach(el => {
-        el.addEventListener('mouseenter', () => {
-          cursor.style.width = '56px';
-          cursor.style.height = '56px';
-          cursor.style.border = '1.5px solid #E81118';
-          cursor.style.backgroundColor = 'rgba(232,17,24,0.08)';
-          cursor.style.backdropFilter = 'blur(2px)';
-        });
-        el.addEventListener('mouseleave', () => {
-          cursor.style.width = '32px';
-          cursor.style.height = '32px';
-          cursor.style.border = '1.5px solid rgba(232, 17, 24, 0.7)';
-          cursor.style.backgroundColor = 'transparent';
-          cursor.style.backdropFilter = 'none';
-        });
-      });
-    }
-
-    // 2. Prefetch home on hover & smooth transition
-    const enterBtn = document.getElementById('enterBtn');
-    let preloaded = false;
-
-    if (enterBtn) {
-      // Prefetch the "home" page for instant navigation
-      enterBtn.addEventListener('mouseenter', () => {
-        if (!preloaded) {
-          const prefetchLink = document.createElement('link');
-          prefetchLink.rel = 'prefetch';
-          prefetchLink.href = 'home';
-          document.head.appendChild(prefetchLink);
-          preloaded = true;
-        }
-      });
-
-      // elegant fade-out transition before redirect
-      enterBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        // add a luxurious exit transition
-        document.body.style.transition = 'opacity 0.55s cubic-bezier(0.23, 1, 0.32, 1)';
-        document.body.style.opacity = '0';
-        // small delay to ensure visual feedback
-        setTimeout(() => {
-          window.location.href = 'home';
-        }, 480);
-      });
-    }
-
-    // 3. subtle parallax effect on the background lines (motion luxury)
-    document.addEventListener('mousemove', (e) => {
-      const moveX = (e.clientX / window.innerWidth) * 10;
-      const moveY = (e.clientY / window.innerHeight) * 8;
-      const linesContainer = document.querySelector('.bg-lines');
-      if (linesContainer) {
-        linesContainer.style.transform = `translate(${moveX * 0.3}px, ${moveY * 0.3}px)`;
-      }
-    });
-
-    // 4. Additional visual edge: animated grain/dynamic contrast
-    const noise = document.querySelector('.noise-overlay');
-    if (noise) {
-      let frame = 0;
-      function subtleNoiseShift() {
-        frame = (frame + 0.3) % 100;
-        if (noise) {
-          noise.style.backgroundPosition = `${frame * 0.5}% ${frame * 0.3}%`;
-        }
-        requestAnimationFrame(subtleNoiseShift);
-      }
-      requestAnimationFrame(subtleNoiseShift);
-    }
-
-    // 5. Glow animation for primary statement on load (designer pulse)
-    const primaryLine = document.querySelector('.line-primary');
-    if (primaryLine) {
-      setInterval(() => {
-        primaryLine.style.animation = 'subtleGlow 2.2s ease-in-out';
-        setTimeout(() => {
-          if (primaryLine) primaryLine.style.animation = '';
-        }, 2200);
-      }, 4000);
-    }
-
-    // 6. ensure all animations are pristine & no scroll issues
-    document.body.style.backgroundColor = '#030303';
-  })();
-</script>
-
-<!-- Additional inline style for glow keyframe (dynamic) -->
-<style>
-  @keyframes subtleGlow {
-    0% { text-shadow: 0 0 0px rgba(232,17,24,0); }
-    40% { text-shadow: 0 0 10px rgba(232,17,24,0.5), 0 0 2px rgba(255,255,255,0.3); }
-    100% { text-shadow: 0 0 0px rgba(232,17,24,0); }
-  }
-  .line-primary {
-    animation: fadeUp 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards, subtleGlow 3s infinite;
-    animation-delay: 0s, 2.2s;
-  }
-  .line-secondary {
-    background: linear-gradient(135deg, #E81118 0%, #ff6a6a 100%);
-    background-clip: text;
-    -webkit-background-clip: text;
-  }
-  .enter-link {
-    box-shadow: 0 0 12px rgba(232,17,24,0.2);
-  }
-  .enter-link:hover {
-    box-shadow: 0 0 18px rgba(232,17,24,0.5);
-  }
-  .main-logo {
-    will-change: transform;
-    transition: filter 0.4s;
-  }
-  .logo-wrapper:hover .main-logo {
-    filter: drop-shadow(0 0 15px rgba(232,17,24,0.5)) brightness(1.05);
-  }
-  /* smoother body transition on exit */
-  body {
-    transition: opacity 0.45s cubic-bezier(0.23, 1, 0.32, 1);
-  }
-  /* additional brutalist corner accent */
-  .brand-core::before {
-    content: '';
-    position: absolute;
-    top: -18px;
-    left: -18px;
-    width: 40px;
-    height: 40px;
-    border-top: 2px solid #E81118;
-    border-left: 2px solid #E81118;
-    opacity: 0.4;
-    pointer-events: none;
-  }
-  .brand-core::after {
-    content: '';
-    position: absolute;
-    bottom: -18px;
-    right: -18px;
-    width: 40px;
-    height: 40px;
-    border-bottom: 2px solid #E81118;
-    border-right: 2px solid #E81118;
-    opacity: 0.4;
-    pointer-events: none;
-  }
-  @media (max-width: 768px) {
-    .brand-core::before, .brand-core::after {
-      width: 20px;
-      height: 20px;
-    }
-  }
-</style>
 </body>
 </html>
